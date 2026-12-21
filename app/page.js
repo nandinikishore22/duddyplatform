@@ -145,7 +145,7 @@ export default function HomePage() {
       <Section
         eyebrow="Sponsored"
         title="Premium developers"
-        description="Studios and independents who sponsor their place here. Message any of them about your project."
+        description="Developers who sponsor their place here. Message any of them about your project."
         href="/developers"
         linkLabel="All developers"
       >
