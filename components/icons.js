@@ -1,0 +1,62 @@
+import {
+  BriefcaseBusiness,
+  CalendarCheck,
+  ClipboardCheck,
+  Compass,
+  Dumbbell,
+  Flame,
+  GraduationCap,
+  HeartPulse,
+  Layers,
+  Lightbulb,
+  ListChecks,
+  MapPinned,
+  MessagesSquare,
+  Package,
+  ReceiptText,
+  Scissors,
+  ShoppingBag,
+  ShoppingBasket,
+  Split,
+  Tent,
+  Ticket,
+  Timer,
+  Truck,
+  Users,
+  UtensilsCrossed,
+  Wallet,
+} from "lucide-react";
+
+// Icons referenced by name from the catalogue data.
+const registry = {
+  BriefcaseBusiness,
+  CalendarCheck,
+  ClipboardCheck,
+  Compass,
+  Dumbbell,
+  Flame,
+  GraduationCap,
+  HeartPulse,
+  Layers,
+  Lightbulb,
+  ListChecks,
+  MapPinned,
+  MessagesSquare,
+  ReceiptText,
+  Scissors,
+  ShoppingBag,
+  ShoppingBasket,
+  Split,
+  Tent,
+  Ticket,
+  Timer,
+  Truck,
+  Users,
+  UtensilsCrossed,
+  Wallet,
+};
+
+export function NamedIcon({ name, ...props }) {
+  const Icon = registry[name] ?? Package;
+  return <Icon aria-hidden="true" {...props} />;
+}

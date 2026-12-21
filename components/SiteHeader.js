@@ -1,0 +1,152 @@
+"use client";
+
+import { useState } from "react";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { ExternalLink, LogOut, Moon, Search, Sun } from "lucide-react";
+import { loginHref, useAuth } from "./AuthProvider";
+import { initials } from "@/lib/format";
+
+const nav = [
+  { href: "/apps", label: "Apps" },
+  { href: "/developers", label: "Developers" },
+  { href: "/publish", label: "Publish your app" },
+];
+
+export function Logo() {
+  return (
+    <Link href="/" className="flex items-center gap-2" aria-label="Duddy Marketplace home">
+      <span className="bg-primary flex h-8 w-8 items-center justify-center rounded-lg text-[17px] font-bold text-white">d</span>
+      <span className="text-ink text-[17px] font-bold tracking-tight">duddy</span>
+      <span className="border-line text-accent rounded-md border px-1.5 py-0.5 text-[11px] font-semibold tracking-wide uppercase">
+        Marketplace
+      </span>
+    </Link>
+  );
+}
+
+function ThemeToggle() {
+  function toggle() {
+    const root = document.documentElement;
+    const next = root.dataset.theme === "light" ? "dark" : "light";
+    root.dataset.theme = next;
+    try {
+      localStorage.setItem("dm-theme", next);
+    } catch {}
+  }
+  return (
+    <button
+      type="button"
+      onClick={toggle}
+      className="text-muted hover:bg-surface-2 hover:text-ink flex h-10 w-10 cursor-pointer items-center justify-center rounded-lg"
+      aria-label="Switch between light and dark theme"
+    >
+      <Sun size={18} className="only-dark" aria-hidden="true" />
+      <Moon size={18} className="only-light" aria-hidden="true" />
+    </button>
+  );
+}
+
+function UserMenu() {
+  const { user, loading, signOut } = useAuth();
+  const router = useRouter();
+  const [open, setOpen] = useState(false);
+
+  if (loading) return <span className="bg-surface-2 h-10 w-20 animate-pulse rounded-lg" aria-hidden="true" />;
+
+  if (!user) {
+    return (
+      <Link
+        href="/login"
+        onClick={(event) => {
+          event.preventDefault();
+          router.push(loginHref());
+        }}
+        className="btn btn-primary"
+      >
+        Sign in
+      </Link>
+    );
+  }
+
+  return (
+    <div className="relative">
+      <button
+        type="button"
+        onClick={() => setOpen((value) => !value)}
+        aria-expanded={open}
+        aria-haspopup="menu"
+        aria-label={`Account menu for ${user.name}`}
+        className="bg-accent-soft text-accent flex h-10 w-10 cursor-pointer items-center justify-center rounded-full text-sm font-bold"
+      >
+        {initials(user.name)}
+      </button>
+      {open && (
+        <>
+          <button type="button" className="fixed inset-0 z-40 cursor-default" aria-label="Close menu" onClick={() => setOpen(false)} />
+          <div role="menu" className="card shadow-card absolute right-0 z-50 mt-2 w-64 p-2">
+            <div className="border-line border-b px-3 py-2">
+              <p className="text-ink truncate text-sm font-semibold">{user.name}</p>
+              <p className="text-muted truncate text-[13px]">{user.email}</p>
+              {user.demo && <p className="text-gold mt-1 text-[12px] font-medium">Demo account</p>}
+            </div>
+            <a
+              role="menuitem"
+              href="https://app.duddy.io/project/apps"
+              target="_blank"
+              rel="noreferrer"
+              className="text-ink-2 hover:bg-surface-2 mt-1 flex items-center gap-2 rounded-lg px-3 py-2 text-sm"
+            >
+              <ExternalLink size={15} aria-hidden="true" />
+              My Duddy projects
+            </a>
+            <button
+              role="menuitem"
+              type="button"
+              onClick={async () => {
+                setOpen(false);
+                await signOut();
+              }}
+              className="text-ink-2 hover:bg-surface-2 flex w-full cursor-pointer items-center gap-2 rounded-lg px-3 py-2 text-left text-sm"
+            >
+              <LogOut size={15} aria-hidden="true" />
+              Sign out
+            </button>
+          </div>
+        </>
+      )}
+    </div>
+  );
+}
+
+export function SiteHeader() {
+  return (
+    <header className="border-line bg-bg/90 sticky top-0 z-30 border-b backdrop-blur">
+      <div className="container-page flex h-16 items-center gap-4">
+        <Logo />
+        <nav className="ml-4 hidden items-center gap-1 lg:flex" aria-label="Main">
+          {nav.map((item) => (
+            <Link key={item.href} href={item.href} className="text-ink-2 hover:bg-surface-2 hover:text-ink rounded-lg px-3 py-2 text-sm font-medium">
+              {item.label}
+            </Link>
+          ))}
+        </nav>
+        <form action="/apps" role="search" className="relative ml-auto hidden w-full max-w-xs md:block">
+          <Search size={16} className="text-muted pointer-events-none absolute top-1/2 left-3 -translate-y-1/2" aria-hidden="true" />
+          <input type="search" name="q" placeholder="Search apps" aria-label="Search apps" className="field h-10 pl-9" />
+        </form>
+        <div className="ml-auto flex items-center gap-1 md:ml-0">
+          <ThemeToggle />
+          <UserMenu />
+        </div>
+      </div>
+      <nav className="container-page flex gap-1 overflow-x-auto pb-2 lg:hidden" aria-label="Main (compact)">
+        {nav.map((item) => (
+          <Link key={item.href} href={item.href} className="text-ink-2 hover:bg-surface-2 rounded-lg px-3 py-1.5 text-sm font-medium whitespace-nowrap">
+            {item.label}
+          </Link>
+        ))}
+      </nav>
+    </header>
+  );
+}

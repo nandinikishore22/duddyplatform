@@ -1,0 +1,173 @@
+@import "tailwindcss";
+
+/* Theme tokens follow duddy.io: DM Sans, #483FAA primary, near-black surfaces. */
+:root,
+[data-theme="dark"] {
+  --bg: #1d1c20;
+  --surface: #25242a;
+  --surface-2: #2e2d35;
+  --line: #37353f;
+  --ink: #f3f2f6;
+  --ink-2: #c9c7ce;
+  --muted: #9e9ca0;
+  --primary: #5a50c4;
+  --primary-hover: #6e66cc;
+  --accent: #b4abe4;
+  --accent-soft: rgba(110, 102, 204, 0.16);
+  --gold: #f0b100;
+  --gold-soft: rgba(240, 177, 0, 0.12);
+  --success: #3ddc84;
+  --danger: #ff6b72;
+  --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+  color-scheme: dark;
+}
+
+[data-theme="light"] {
+  --bg: #ffffff;
+  --surface: #f8f6fc;
+  --surface-2: #f0edf8;
+  --line: #e5e1ec;
+  --ink: #111014;
+  --ink-2: #2f2f2f;
+  --muted: #5f5e62;
+  --primary: #483faa;
+  --primary-hover: #322c7d;
+  --accent: #483faa;
+  --accent-soft: #f0edff;
+  --gold: #a86a00;
+  --gold-soft: rgba(240, 177, 0, 0.14);
+  --success: #018a43;
+  --danger: #c81e28;
+  --shadow: 0 10px 30px rgba(31, 26, 80, 0.1);
+  color-scheme: light;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-line: var(--line);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-muted: var(--muted);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-gold: var(--gold);
+  --color-gold-soft: var(--gold-soft);
+  --color-success: var(--success);
+  --color-danger: var(--danger);
+  --font-sans: var(--font-dm-sans), ui-sans-serif, system-ui, sans-serif;
+  --shadow-card: var(--shadow);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  /* A soft glow in the brand colour behind the top of every page. */
+  background:
+    radial-gradient(1100px 520px at 50% -220px, color-mix(in srgb, var(--primary) 26%, transparent), transparent 70%) no-repeat,
+    var(--bg);
+  color: var(--ink-2);
+  font-family: var(--font-sans);
+}
+
+::selection {
+  background: var(--primary);
+  color: #fff;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+@layer components {
+  .container-page {
+    @apply mx-auto w-full max-w-[1200px] px-4 sm:px-6;
+  }
+
+  .btn {
+    @apply inline-flex h-10 cursor-pointer items-center justify-center gap-2 rounded-lg px-4 text-sm font-semibold whitespace-nowrap transition-colors disabled:cursor-not-allowed disabled:opacity-60;
+  }
+  .btn-primary {
+    @apply text-white;
+    background: linear-gradient(180deg, var(--primary-hover), var(--primary));
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.18),
+      0 6px 18px color-mix(in srgb, var(--primary) 35%, transparent);
+  }
+  .btn-primary:hover {
+    background: var(--primary-hover);
+  }
+  .btn-outline {
+    @apply border-line text-ink hover:bg-surface-2 border bg-transparent;
+  }
+  .btn-ghost {
+    @apply text-accent hover:bg-accent-soft bg-transparent;
+  }
+  .btn-lg {
+    @apply h-12 px-5 text-[15px];
+  }
+
+  .card {
+    @apply border-line bg-surface rounded-2xl border;
+  }
+  /* Cards that are links lift slightly on hover. */
+  .card-link {
+    @apply transition duration-200;
+  }
+  .card-link:hover {
+    border-color: color-mix(in srgb, var(--accent) 55%, var(--line));
+    box-shadow: var(--shadow);
+    transform: translateY(-3px);
+  }
+
+  .chip {
+    @apply border-line text-ink-2 inline-flex h-8 items-center gap-1.5 rounded-full border px-3 text-[13px] font-medium whitespace-nowrap transition-colors;
+  }
+  .chip-active {
+    @apply border-primary bg-primary text-white;
+  }
+
+  .eyebrow {
+    @apply text-accent text-[11px] font-semibold tracking-[0.14em] uppercase;
+  }
+
+  .field {
+    @apply border-line bg-bg text-ink placeholder:text-muted focus:border-accent w-full rounded-lg border px-3 py-2.5 text-sm outline-none;
+  }
+
+  /* Horizontal shelves: scroll with snap, no visible scrollbar. `relative` keeps
+     absolutely positioned children (e.g. sr-only labels) inside the scroll area. */
+  .shelf {
+    @apply relative flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-smooth pb-2;
+    scrollbar-width: none;
+  }
+  .shelf::-webkit-scrollbar {
+    display: none;
+  }
+  .shelf > * {
+    @apply shrink-0 snap-start;
+  }
+}
+
+/* Theme toggle shows the icon for the theme you would switch to. */
+[data-theme="light"] .only-dark,
+:root:not([data-theme="light"]) .only-light {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  * {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
