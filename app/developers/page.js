@@ -3,7 +3,7 @@ import { getDevelopers } from "@/lib/marketplace";
 
 export const metadata = {
   title: "Developers",
-  description: "Studios, agencies and independent developers who build apps on Duddy and take on client work.",
+  description: "Developers and small studios who build apps on Duddy and take on client work.",
 };
 
 export default function DevelopersPage() {
