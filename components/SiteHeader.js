@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { ExternalLink, LogOut, Moon, Search, Sun } from "lucide-react";
@@ -16,7 +17,7 @@ const nav = [
 export function Logo() {
   return (
     <Link href="/" className="flex items-center gap-2" aria-label="Duddy Marketplace home">
-      <span className="bg-primary flex h-8 w-8 items-center justify-center rounded-lg text-[17px] font-bold text-white">d</span>
+      <Image src="/duddy-icon.png" alt="" width={32} height={32} className="border-line h-8 w-8 rounded-lg border" />
       <span className="text-ink text-[17px] font-bold tracking-tight">duddy</span>
       <span className="border-line text-accent rounded-md border px-1.5 py-0.5 text-[11px] font-semibold tracking-wide uppercase">
         Marketplace

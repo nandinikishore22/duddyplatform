@@ -83,11 +83,7 @@ export default function HomePage() {
     <>
       <section className="container-page grid items-center gap-10 pt-10 sm:pt-14 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)]">
         <div className="min-w-0">
-          <p className="border-line bg-surface text-ink-2 inline-flex items-center gap-2 rounded-full border py-1 pr-3 pl-1 text-[13px] font-medium">
-            <span className="bg-primary rounded-full px-2 py-0.5 text-[11px] font-semibold tracking-wide text-white uppercase">New</span>
-            The home for apps built on Duddy
-          </p>
-          <h1 className="text-ink mt-5 text-[40px] leading-[1.05] font-bold tracking-tight sm:text-[56px]">
+          <h1 className="text-ink text-[40px] leading-[1.05] font-bold tracking-tight sm:text-[56px]">
             Real apps.
             <br />
             <span className="text-accent">And the people who build them.</span>

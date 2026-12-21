@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { ArrowRight, Check } from "lucide-react";
@@ -51,7 +52,7 @@ export function LoginPanel({ demo }) {
 
       {/* A plain link on purpose: sign-in is a full-page redirect through /api/auth/login. */}
       <a href={`/api/auth/login?next=${encodeURIComponent(next)}`} className="btn btn-primary btn-lg mt-6 w-full">
-        <span className="flex h-6 w-6 items-center justify-center rounded-md bg-white/20 text-sm font-bold">d</span>
+        <Image src="/duddy-icon.png" alt="" width={24} height={24} className="h-6 w-6 rounded-md" />
         Continue with Duddy
       </a>
 
