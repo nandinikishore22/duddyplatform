@@ -3,7 +3,6 @@
 import { useRef } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 
-// Scroll-snap shelf with previous / next buttons. Swipes natively on touch.
 export function Carousel({ children, label, className = "", arrows = "side", arrowsClassName = "" }) {
   const track = useRef(null);
 

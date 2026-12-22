@@ -5,7 +5,7 @@ import { Rating } from "../AppCard";
 import { Carousel } from "../Carousel";
 import { ScreenMock } from "../ScreenMock";
 
-// Paid placements at the top of the home page. Always labelled as sponsored.
+// sponsored apps
 export function Spotlight({ apps }) {
   return (
     <Carousel label="Sponsored apps" arrows="corner" className="gap-4">

@@ -27,7 +27,6 @@ import {
   Wallet,
 } from "lucide-react";
 
-// Icons referenced by name from the catalogue data.
 const registry = {
   BriefcaseBusiness,
   CalendarCheck,

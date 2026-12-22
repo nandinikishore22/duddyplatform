@@ -1,6 +1,7 @@
 @import "tailwindcss";
 
-/* Theme tokens follow duddy.io: DM Sans, #483FAA primary, near-black surfaces. */
+/* duddy theme colors */
+
 :root,
 [data-theme="dark"] {
   --bg: #1d1c20;
@@ -67,7 +68,7 @@ html {
 }
 
 body {
-  /* A soft glow in the brand colour behind the top of every page. */
+
   background:
     radial-gradient(1100px 520px at 50% -220px, color-mix(in srgb, var(--primary) 26%, transparent), transparent 70%) no-repeat,
     var(--bg);
@@ -117,7 +118,7 @@ body {
   .card {
     @apply border-line bg-surface rounded-2xl border;
   }
-  /* Cards that are links lift slightly on hover. */
+
   .card-link {
     @apply transition duration-200;
   }
@@ -142,8 +143,8 @@ body {
     @apply border-line bg-bg text-ink placeholder:text-muted focus:border-accent w-full rounded-lg border px-3 py-2.5 text-sm outline-none;
   }
 
-  /* Horizontal shelves: scroll with snap, no visible scrollbar. `relative` keeps
-     absolutely positioned children (e.g. sr-only labels) inside the scroll area. */
+  /* horizontal scroll rows */
+
   .shelf {
     @apply relative flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-smooth pb-2;
     scrollbar-width: none;
@@ -156,7 +157,8 @@ body {
   }
 }
 
-/* Theme toggle shows the icon for the theme you would switch to. */
+/* theme toggle icons */
+
 [data-theme="light"] .only-dark,
 :root:not([data-theme="light"]) .only-light {
   display: none;

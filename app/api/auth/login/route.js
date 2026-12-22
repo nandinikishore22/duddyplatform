@@ -4,8 +4,6 @@ import { buildAuthorizeUrl, demoUser, isDemoLoginAllowed, isSsoConfigured } from
 import { STATE_COOKIE, cookieOptions, seal, setSession } from "@/lib/session";
 import { safeNext } from "@/lib/format";
 
-// Starts "Continue with Duddy". Sends the browser to Duddy when SSO is configured,
-// otherwise signs in the demo user (development only, unless explicitly enabled).
 export async function GET(request) {
   const url = new URL(request.url);
   const next = safeNext(url.searchParams.get("next"));

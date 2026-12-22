@@ -3,7 +3,6 @@
 import { useEffect, useRef } from "react";
 import { X } from "lucide-react";
 
-// Native <dialog>: focus trapping, Escape and the backdrop come from the browser.
 export function Modal({ title, onClose, children }) {
   const ref = useRef(null);
 

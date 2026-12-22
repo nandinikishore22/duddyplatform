@@ -1,5 +1,4 @@
-// Stylised phone screens drawn with plain elements, tinted with each app's colours.
-// They stand in for real screenshots until listings carry uploaded images.
+// dummy phone screens, remove when real screenshots are added
 
 const ink = "#1c1b22";
 const soft = "#e6e4ee";

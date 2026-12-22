@@ -3,8 +3,6 @@ import { cloneProject } from "@/lib/duddy";
 import { getApp } from "@/lib/marketplace";
 import { getSessionUser } from "@/lib/session";
 
-// Clones a public project into the signed-in user's Duddy workspace.
-// mode "edit" opens the copy in the builder; mode "apk" also queues an Android build.
 export async function POST(request) {
   const user = await getSessionUser();
   if (!user) return NextResponse.json({ error: "Sign in with Duddy to continue." }, { status: 401 });

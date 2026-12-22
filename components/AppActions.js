@@ -7,9 +7,6 @@ import { loginHref, useAuth } from "./AuthProvider";
 import { Modal } from "./Modal";
 import { duddyProjectsUrl } from "@/lib/links";
 
-// What a visitor can do with a listing: get the app, make it their own, or talk
-// to the developer. All three require a Duddy sign-in: signed-out visitors are
-// sent to /login and returned here with the action reopened.
 
 const ACTIONS = ["contact", "clone-edit", "clone-apk"];
 const ActionsContext = createContext(null);
@@ -43,7 +40,7 @@ export function ActionsProvider({ app = null, developer, children }) {
   );
 }
 
-// After sign-in the URL carries ?action=…; reopen that dialog once, then clean the URL.
+// open the same dialog again after login
 function ResumeAction({ onResume }) {
   const { user } = useAuth();
   const router = useRouter();
@@ -108,7 +105,6 @@ function Option({ icon: Icon, title, text, primary = false, onClick }) {
   );
 }
 
-// The choices on an app page. Apps the developer keeps as a showcase only offer the conversation.
 export function ActionOptions() {
   const { app, developer, open } = useActions();
 
@@ -266,8 +262,6 @@ function ContactDialog({ app, developer, user, onClose }) {
   );
 }
 
-// Both "Get the app" and "Make it yours" start by copying the project into the
-// user's Duddy workspace; "apk" then builds it, "edit" opens it in the builder.
 function CopyDialog({ app, mode, onClose }) {
   const apk = mode === "apk";
   const [name, setName] = useState(app.name);

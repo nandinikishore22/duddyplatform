@@ -27,7 +27,7 @@ function matches(app, query) {
     .every((word) => haystack.includes(word));
 }
 
-// Filters live in the URL (?q, ?category, ?clone, ?sort) so results can be shared and bookmarked.
+// filters are saved in the url
 export function BrowseApps({ apps, categories }) {
   const router = useRouter();
   const params = useSearchParams();

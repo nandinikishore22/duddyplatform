@@ -3,7 +3,6 @@
 import { useState } from "react";
 import { ChevronDown } from "lucide-react";
 
-// Shows the first `initial` paragraphs, with the rest behind "Read more".
 export function ExpandableText({ paragraphs, initial = 2 }) {
   const [open, setOpen] = useState(false);
   const visible = open ? paragraphs : paragraphs.slice(0, initial);

@@ -15,7 +15,6 @@ export function Rating({ value, count, className = "" }) {
   );
 }
 
-// Card with a screenshot preview, used in shelves and the browse grid.
 export function AppCard({ app, className = "" }) {
   return (
     <Link href={`/apps/${app.slug}`} className={`card card-link group flex flex-col overflow-hidden ${className}`}>
@@ -51,7 +50,6 @@ export function AppCard({ app, className = "" }) {
   );
 }
 
-// Compact row: icon, name, meta. Used in charts and sidebars.
 export function AppRow({ app, rank }) {
   return (
     <Link href={`/apps/${app.slug}`} className="hover:bg-surface-2 -mx-2 flex items-center gap-3 rounded-xl p-2 transition-colors">

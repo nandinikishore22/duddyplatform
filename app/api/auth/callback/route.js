@@ -3,7 +3,7 @@ import { exchangeCodeForUser, isSsoConfigured } from "@/lib/duddy";
 import { STATE_COOKIE, setSession, unseal } from "@/lib/session";
 import { safeNext } from "@/lib/format";
 
-// Duddy redirects back here with ?code and ?state after the user approves sign-in.
+// duddy sends user back here after login
 export async function GET(request) {
   const url = new URL(request.url);
   const fail = (reason) => {

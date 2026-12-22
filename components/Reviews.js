@@ -1,8 +1,6 @@
 import { Hammer, MessageSquare, PencilRuler, Quote, Smartphone, Star } from "lucide-react";
 import { compact, initials, shortDate } from "@/lib/format";
 
-// How the reviewer used the listing. Shown on every review so readers can find
-// the experience closest to what they plan to do.
 const usage = {
   "as-is": { label: "Used it as is", icon: Smartphone },
   customised: { label: "Customised it", icon: PencilRuler },
@@ -30,7 +28,6 @@ export function Reviews({ app }) {
 
   return (
     <div className="grid grid-cols-[minmax(0,1fr)] gap-5 lg:grid-cols-[360px_minmax(0,1fr)]">
-      {/* Summary on the left, the reviews themselves on the right. */}
       <div className="card p-6 md:p-7">
         <div>
           <p className="text-ink flex items-baseline gap-2">
@@ -41,7 +38,6 @@ export function Reviews({ app }) {
             Rated by {compact(app.ratingCount)} Duddy users who used this app or worked with its developer.
           </p>
 
-          {/* One stacked bar instead of five rows: the share of each star rating. */}
           <div
             className="bg-surface-2 mt-5 flex h-3 overflow-hidden rounded-full"
             role="img"

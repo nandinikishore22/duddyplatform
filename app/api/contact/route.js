@@ -5,7 +5,6 @@ import { getSessionUser } from "@/lib/session";
 
 const topics = ["customise", "hire", "question", "other"];
 
-// Sends a message to a developer. Signed-in Duddy users only.
 export async function POST(request) {
   const user = await getSessionUser();
   if (!user) return NextResponse.json({ error: "Sign in with Duddy to contact developers." }, { status: 401 });

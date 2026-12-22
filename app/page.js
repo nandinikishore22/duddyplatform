@@ -39,7 +39,6 @@ const steps = [
   },
 ];
 
-// Three phone previews and a few floating icons beside the headline (wide screens only).
 function HeroCollage({ apps }) {
   const [first, second, third] = apps;
   return (

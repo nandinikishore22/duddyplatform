@@ -15,7 +15,7 @@ export const metadata = {
     "Discover native Android and iOS apps built with the Duddy AI app builder. Use one as it is, make it your own, or hire the developer who made it.",
 };
 
-// Applies the saved theme before first paint so there is no flash.
+// set theme before page loads
 const themeScript = `try{var t=localStorage.getItem("dm-theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}`;
 
 export default function RootLayout({ children }) {

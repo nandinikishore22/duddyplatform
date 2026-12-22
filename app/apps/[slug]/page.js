@@ -83,7 +83,6 @@ async function AppDetail({ params }) {
           <span className="text-ink-2 truncate">{app.name}</span>
         </nav>
 
-        {/* Each app gets a banner tinted with its own colours. */}
         <header
           className="border-line relative mt-5 overflow-hidden rounded-[24px] border p-6 sm:p-8 lg:p-10"
           style={{
@@ -266,7 +265,6 @@ async function AppDetail({ params }) {
           </aside>
         </div>
 
-        {/* Full-width sections, so nothing sits beside an empty column. */}
         <div className="mt-10">
           <Block title="Under the hood">
             <div className="grid gap-6 lg:grid-cols-2 lg:gap-10">

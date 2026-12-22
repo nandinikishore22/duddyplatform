@@ -4,8 +4,6 @@ import { createContext, useCallback, useContext, useEffect, useState } from "rea
 
 const AuthContext = createContext({ user: null, loading: true, signOut: async () => {} });
 
-// Session state for the browser. The session itself is an httpOnly cookie; this
-// only mirrors "who is signed in" so the UI can gate contact and clone actions.
 export function AuthProvider({ children }) {
   const [state, setState] = useState({ user: null, loading: true });
 
@@ -34,7 +32,6 @@ export function useAuth() {
   return useContext(AuthContext);
 }
 
-// Path to the sign-in page that returns to the current page (optionally reopening an action).
 export function loginHref(action) {
   const here = window.location.pathname + (action ? `?action=${action}` : window.location.search);
   return `/login?next=${encodeURIComponent(here)}`;

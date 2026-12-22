@@ -9,7 +9,6 @@ const tabs = [
   { key: "fresh", label: "Just added" },
 ];
 
-// Numbered charts, three columns of three on wide screens.
 export function TopCharts({ charts }) {
   const [tab, setTab] = useState("trending");
 
