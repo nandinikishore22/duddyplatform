@@ -39,7 +39,7 @@ other programs and try again.
 
 - `app/` : pages and API routes
 - `components/` : UI components
-- `lib/data/` : sample apps, developers and categories
+- `lib/data/` : sample apps, developers and categories (json files)
 - `lib/marketplace.js` : all data reads go through this file, replace sample data with the Duddy API here
 - `lib/duddy.js` : Duddy login, messages and project copy
 - `lib/session.js` : login session cookie

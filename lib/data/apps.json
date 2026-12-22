@@ -1,0 +1,2276 @@
+[
+  {
+    "sponsored": true,
+    "platforms": [
+      "android",
+      "ios"
+    ],
+    "slug": "chairside",
+    "name": "Chairside",
+    "tagline": "Appointments, reminders and loyalty for salons and clinics",
+    "category": "booking",
+    "developer": "aditya-rao",
+    "icon": "Scissors",
+    "colors": [
+      "#7c6cf0",
+      "#3b2fa3"
+    ],
+    "screens": [
+      "calendar",
+      "list",
+      "detail",
+      "profile"
+    ],
+    "allowClone": true,
+    "rating": 4.8,
+    "ratingCount": 412,
+    "clones": 1830,
+    "weeklyViews": 9200,
+    "publishedAt": "2026-03-18",
+    "updatedAt": "2026-12-04",
+    "version": "3.2.0",
+    "size": "14 MB",
+    "screenCount": 22,
+    "logicBlocks": 318,
+    "integrations": [
+      "Firebase Auth",
+      "Firestore",
+      "Push notifications",
+      "Razorpay"
+    ],
+    "tags": [
+      "Appointments",
+      "Reminders",
+      "Loyalty cards",
+      "Staff calendar"
+    ],
+    "description": [
+      "Chairside is a complete booking app for any business that works by appointment. Customers pick a service, a staff member and a slot, then get a reminder before they are due. No phone calls, no paper diary, no double bookings.",
+      "Staff get their own day view with walk-ins, no-shows and breaks. Owners see the whole week at a glance, set opening hours per location and decide how far ahead customers can book. Prices, durations and buffer times are set per service, so a colour appointment and a quick trim never clash.",
+      "A simple stamp-card loyalty scheme is built in. Customers collect a stamp per visit and redeem a reward you choose, which gives walk-ins a reason to install the app and come back.",
+      "Everything runs on your own Firebase project, so customer names, numbers and booking history stay in your account from day one. Payments are optional: take a deposit at booking, the full amount, or nothing until the customer arrives."
+    ],
+    "features": [
+      [
+        "Slot-based booking",
+        "Customers choose a service, a staff member and a free time in three taps."
+      ],
+      [
+        "Automatic reminders",
+        "Push notifications the day before and an hour before, with one-tap reschedule."
+      ],
+      [
+        "Staff day view",
+        "Each team member sees their own diary, including walk-ins, breaks and no-shows."
+      ],
+      [
+        "Stamp-card loyalty",
+        "A visit counter with a reward you define, redeemable at the counter."
+      ],
+      [
+        "Multiple locations",
+        "Separate hours, staff and services per branch under one owner account."
+      ],
+      [
+        "Deposits and payments",
+        "Optional Razorpay checkout for deposits or full prepayment."
+      ]
+    ],
+    "idealFor": [
+      "Salons and barbers",
+      "Dental and physio clinics",
+      "Spas and studios"
+    ],
+    "whatsNew": "Added multi-location support and a waitlist that fills cancelled slots automatically.",
+    "ratingDist": [
+      74,
+      15,
+      6,
+      3,
+      2
+    ],
+    "aspects": [
+      {
+        "label": "Design",
+        "value": 4.9
+      },
+      {
+        "label": "Ease of use",
+        "value": 4.9
+      },
+      {
+        "label": "Build quality",
+        "value": 4.7
+      },
+      {
+        "label": "Developer support",
+        "value": 4.7
+      }
+    ],
+    "reviews": [
+      {
+        "name": "Priya S.",
+        "rating": 5,
+        "used": "customised",
+        "text": "Changed the colours and copy on a Friday and had it on my phone the same evening. The logic blocks are tidy and easy to follow.",
+        "date": "2026-12-09"
+      },
+      {
+        "name": "Vikram T.",
+        "rating": 3,
+        "used": "customised",
+        "text": "Good structure, though I had to rework the onboarding for my use case. The developer answered my questions quickly.",
+        "date": "2026-11-27"
+      },
+      {
+        "name": "Sneha K.",
+        "rating": 5,
+        "used": "as-is",
+        "text": "Exactly what the screenshots show. Installed the build, added our details and it was ready for customers.",
+        "date": "2026-11-14"
+      },
+      {
+        "name": "Nikhil B.",
+        "rating": 4,
+        "used": "as-is",
+        "text": "Clean build, no surprises. The iOS build passed first time.",
+        "date": "2026-10-30"
+      }
+    ]
+  },
+  {
+    "sponsored": true,
+    "platforms": [
+      "android",
+      "ios"
+    ],
+    "slug": "plateful",
+    "name": "Plateful",
+    "tagline": "Restaurant ordering with live kitchen status",
+    "category": "food-delivery",
+    "developer": "karan-malhotra",
+    "icon": "UtensilsCrossed",
+    "colors": [
+      "#ff8a4c",
+      "#c2410c"
+    ],
+    "screens": [
+      "grid",
+      "detail",
+      "map",
+      "list"
+    ],
+    "allowClone": true,
+    "rating": 4.7,
+    "ratingCount": 655,
+    "clones": 2410,
+    "weeklyViews": 11800,
+    "publishedAt": "2026-02-02",
+    "updatedAt": "2026-12-11",
+    "version": "4.0.1",
+    "size": "18 MB",
+    "screenCount": 27,
+    "logicBlocks": 402,
+    "integrations": [
+      "REST API",
+      "Maps",
+      "Firebase Auth",
+      "Push notifications",
+      "Razorpay"
+    ],
+    "tags": [
+      "Menus",
+      "Cart",
+      "Order tracking",
+      "Table QR"
+    ],
+    "description": [
+      "Plateful covers the whole ordering journey for a single restaurant or a small chain: a photo-led menu, modifiers and notes, a cart, checkout and a live order tracker. It is designed to feel as quick as the big delivery apps while keeping the customer relationship with you.",
+      "Dine-in guests scan a table QR code and order from their seat, which takes pressure off the floor at busy times. Delivery and pickup orders are placed ahead, and delivery customers can follow the courier on a map.",
+      "The kitchen status updates in real time: received, cooking, ready, on the way. Status can come from your own point-of-sale system through the REST API, or from the included Firebase setup if you are starting from nothing.",
+      "The menu is read from one data source, so prices, photos and availability change in one place. That also makes the app straightforward to re-skin for a different restaurant without touching the logic."
+    ],
+    "features": [
+      [
+        "Photo-led menu",
+        "Categories, dietary labels, modifiers and special instructions per dish."
+      ],
+      [
+        "Table QR ordering",
+        "Guests scan, order and pay from their seat; the order arrives tagged with the table."
+      ],
+      [
+        "Live order tracker",
+        "Received, cooking, ready and on-the-way states with push updates."
+      ],
+      [
+        "Courier on the map",
+        "Delivery customers see where their order is in real time."
+      ],
+      [
+        "Razorpay checkout",
+        "UPI, cards and wallets, with tips and promo codes."
+      ],
+      [
+        "One menu source",
+        "Change a price or mark a dish sold out once and every screen follows."
+      ]
+    ],
+    "idealFor": [
+      "Independent restaurants",
+      "Cafés and bakeries",
+      "Small chains and cloud kitchens"
+    ],
+    "whatsNew": "New table QR ordering flow and a faster menu screen for large catalogues.",
+    "ratingDist": [
+      68,
+      19,
+      7,
+      3,
+      3
+    ],
+    "aspects": [
+      {
+        "label": "Design",
+        "value": 4.8
+      },
+      {
+        "label": "Ease of use",
+        "value": 4.6
+      },
+      {
+        "label": "Build quality",
+        "value": 4.6
+      },
+      {
+        "label": "Developer support",
+        "value": 4.8
+      }
+    ],
+    "reviews": [
+      {
+        "name": "Arjun M.",
+        "rating": 4,
+        "used": "as-is",
+        "text": "Works well on older Android phones too. Would love a tablet layout, but everything else is where I expected it.",
+        "date": "2026-12-09"
+      },
+      {
+        "name": "Priya S.",
+        "rating": 5,
+        "used": "customised",
+        "text": "Changed the colours and copy on a Friday and had it on my phone the same evening. The logic blocks are tidy and easy to follow.",
+        "date": "2026-11-27"
+      },
+      {
+        "name": "Vikram T.",
+        "rating": 3,
+        "used": "customised",
+        "text": "Good structure, though I had to rework the onboarding for my use case. The developer answered my questions quickly.",
+        "date": "2026-11-14"
+      },
+      {
+        "name": "Sneha K.",
+        "rating": 5,
+        "used": "as-is",
+        "text": "Exactly what the screenshots show. Installed the build, added our details and it was ready for customers.",
+        "date": "2026-10-30"
+      }
+    ]
+  },
+  {
+    "sponsored": true,
+    "platforms": [
+      "android",
+      "ios"
+    ],
+    "slug": "evenly",
+    "name": "Evenly",
+    "tagline": "Split bills with friends and settle up in one tap",
+    "category": "finance",
+    "developer": "meera-nair",
+    "icon": "Split",
+    "colors": [
+      "#34d399",
+      "#047857"
+    ],
+    "screens": [
+      "chart",
+      "list",
+      "detail",
+      "profile"
+    ],
+    "allowClone": true,
+    "rating": 4.9,
+    "ratingCount": 288,
+    "clones": 960,
+    "weeklyViews": 7400,
+    "publishedAt": "2026-05-21",
+    "updatedAt": "2026-11-30",
+    "version": "2.1.0",
+    "size": "9 MB",
+    "screenCount": 16,
+    "logicBlocks": 244,
+    "integrations": [
+      "Firebase Auth",
+      "Firestore",
+      "Local storage"
+    ],
+    "tags": [
+      "Groups",
+      "Expense splitting",
+      "Settle up",
+      "Multi-currency"
+    ],
+    "description": [
+      "Evenly keeps track of who paid for what in a flat, on a trip or at dinner. Add an expense, choose how to split it, and the app works out the fewest payments needed for everyone to be square.",
+      "Splits can be equal, by exact amount, by percentage or by share, and each expense can have a note and a photo of the receipt. Groups sync across phones, so nobody has to be the one keeping the spreadsheet.",
+      "Balances are shown per person and per group, and a monthly chart shows where the money went. When someone pays their share, one tap records it and the totals update for everyone.",
+      "The data model is a shared ledger, which makes Evenly a good base for savings circles, club dues or small team budgets as well as bill splitting."
+    ],
+    "features": [
+      [
+        "Four ways to split",
+        "Equally, by amount, by percentage or by shares."
+      ],
+      [
+        "Fewest-payments settle up",
+        "Works out the smallest set of transfers that clears every balance."
+      ],
+      [
+        "Groups that sync",
+        "Everyone in the group sees the same expenses and totals."
+      ],
+      [
+        "Receipt photos",
+        "Attach a picture and a note to any expense."
+      ],
+      [
+        "Monthly breakdown",
+        "A chart of spending by category for each group."
+      ],
+      [
+        "Multi-currency trips",
+        "Set a fixed exchange rate for a trip and log expenses in either currency."
+      ]
+    ],
+    "idealFor": [
+      "Flatmates",
+      "Group trips",
+      "Clubs and savings circles"
+    ],
+    "whatsNew": "Multi-currency groups with a fixed exchange rate per trip.",
+    "ratingDist": [
+      81,
+      11,
+      4,
+      2,
+      2
+    ],
+    "aspects": [
+      {
+        "label": "Design",
+        "value": 5
+      },
+      {
+        "label": "Ease of use",
+        "value": 4.9
+      },
+      {
+        "label": "Build quality",
+        "value": 4.8
+      },
+      {
+        "label": "Developer support",
+        "value": 4.9
+      }
+    ],
+    "reviews": [
+      {
+        "name": "Farah A.",
+        "rating": 5,
+        "used": "customised",
+        "text": "Saved us weeks. The theme tokens meant our rebrand was a single edit.",
+        "date": "2026-12-09"
+      },
+      {
+        "name": "Arjun M.",
+        "rating": 4,
+        "used": "as-is",
+        "text": "Works well on older Android phones too. Would love a tablet layout, but everything else is where I expected it.",
+        "date": "2026-11-27"
+      },
+      {
+        "name": "Priya S.",
+        "rating": 5,
+        "used": "customised",
+        "text": "Changed the colours and copy on a Friday and had it on my phone the same evening. The logic blocks are tidy and easy to follow.",
+        "date": "2026-11-14"
+      },
+      {
+        "name": "Vikram T.",
+        "rating": 3,
+        "used": "customised",
+        "text": "Good structure, though I had to rework the onboarding for my use case. The developer answered my questions quickly.",
+        "date": "2026-10-30"
+      }
+    ]
+  },
+  {
+    "sponsored": false,
+    "platforms": [
+      "android",
+      "ios"
+    ],
+    "slug": "queueless",
+    "name": "Queueless",
+    "tagline": "Digital tokens and wait times for walk-in counters",
+    "category": "booking",
+    "developer": "aditya-rao",
+    "icon": "Ticket",
+    "colors": [
+      "#60a5fa",
+      "#1d4ed8"
+    ],
+    "screens": [
+      "detail",
+      "list",
+      "chart"
+    ],
+    "allowClone": true,
+    "rating": 4.5,
+    "ratingCount": 131,
+    "clones": 540,
+    "weeklyViews": 2900,
+    "publishedAt": "2026-07-09",
+    "updatedAt": "2026-11-19",
+    "version": "1.6.2",
+    "size": "8 MB",
+    "screenCount": 11,
+    "logicBlocks": 156,
+    "integrations": [
+      "Firestore",
+      "Push notifications"
+    ],
+    "tags": [
+      "Queues",
+      "Tokens",
+      "Wait time"
+    ],
+    "description": [
+      "Queueless replaces the paper token roll. Visitors join a queue from their phone, see how many people are ahead of them and get a nudge when they are next, so they can wait outside or in the car instead of in a crowded room.",
+      "A counter screen lets staff call, skip or recall a token with one tap. If a visitor misses their turn they can be moved back a few places rather than losing their spot entirely.",
+      "Average wait time is calculated from the last hour of service and shown to everyone in the queue, which sets expectations honestly and cuts down on people asking at the desk."
+    ],
+    "features": [
+      [
+        "Join from your phone",
+        "Scan a code at the door or join before you leave home."
+      ],
+      [
+        "Live position",
+        "See how many people are ahead and the estimated wait."
+      ],
+      [
+        "You're-next alert",
+        "A push notification when two people remain."
+      ],
+      [
+        "Counter controls",
+        "Call, skip, recall or move a token back."
+      ],
+      [
+        "Several desks",
+        "Run more than one service desk from the same queue."
+      ]
+    ],
+    "idealFor": [
+      "Clinics and pharmacies",
+      "Banks and service centres",
+      "Busy restaurants"
+    ],
+    "whatsNew": "Counter screen now supports more than one service desk.",
+    "ratingDist": [
+      56,
+      26,
+      10,
+      4,
+      4
+    ],
+    "aspects": [
+      {
+        "label": "Design",
+        "value": 4.6
+      },
+      {
+        "label": "Ease of use",
+        "value": 4.6
+      },
+      {
+        "label": "Build quality",
+        "value": 4.4
+      },
+      {
+        "label": "Developer support",
+        "value": 4.4
+      }
+    ],
+    "reviews": [
+      {
+        "name": "Rahul V.",
+        "rating": 4,
+        "used": "hired",
+        "text": "Solid starting point. I needed one extra screen, messaged the developer and had a quote the next morning.",
+        "date": "2026-12-09"
+      },
+      {
+        "name": "Farah A.",
+        "rating": 5,
+        "used": "customised",
+        "text": "Saved us weeks. The theme tokens meant our rebrand was a single edit.",
+        "date": "2026-11-27"
+      },
+      {
+        "name": "Arjun M.",
+        "rating": 4,
+        "used": "as-is",
+        "text": "Works well on older Android phones too. Would love a tablet layout, but everything else is where I expected it.",
+        "date": "2026-11-14"
+      },
+      {
+        "name": "Priya S.",
+        "rating": 5,
+        "used": "customised",
+        "text": "Changed the colours and copy on a Friday and had it on my phone the same evening. The logic blocks are tidy and easy to follow.",
+        "date": "2026-10-30"
+      }
+    ]
+  },
+  {
+    "sponsored": false,
+    "platforms": [
+      "android",
+      "ios"
+    ],
+    "slug": "corner-cart",
+    "name": "Corner Cart",
+    "tagline": "A storefront for neighbourhood grocers",
+    "category": "shopping",
+    "developer": "karan-malhotra",
+    "icon": "ShoppingBasket",
+    "colors": [
+      "#a3e635",
+      "#3f7d0c"
+    ],
+    "screens": [
+      "grid",
+      "list",
+      "detail"
+    ],
+    "allowClone": true,
+    "rating": 4.6,
+    "ratingCount": 342,
+    "clones": 1620,
+    "weeklyViews": 6100,
+    "publishedAt": "2026-04-11",
+    "updatedAt": "2026-12-01",
+    "version": "2.8.0",
+    "size": "15 MB",
+    "screenCount": 19,
+    "logicBlocks": 287,
+    "integrations": [
+      "REST API",
+      "Firebase Auth",
+      "Barcode scanner",
+      "Razorpay"
+    ],
+    "tags": [
+      "Catalogue",
+      "Cart",
+      "Delivery slots",
+      "Barcode"
+    ],
+    "description": [
+      "Corner Cart gives a small shop the same app experience as a big chain: categories, search, a running basket, delivery slots and order history. Customers browse the shelves from their sofa and choose when the order arrives.",
+      "Shop staff use the same app in a staff mode to pick orders and to scan barcodes that mark items out of stock, so the catalogue stays accurate without a back-office system.",
+      "When an item runs out, the customer is offered a substitute they can accept or decline before the order leaves the shop. Regulars can reorder a previous basket in one tap.",
+      "Product data is read from a single API or Firestore collection, so swapping in your own catalogue is a matter of pointing the app at your data."
+    ],
+    "features": [
+      [
+        "Browse and search",
+        "Categories, offers and a search that tolerates typos."
+      ],
+      [
+        "Delivery slots",
+        "Customers pick a window; you cap the orders per slot."
+      ],
+      [
+        "Reorder in one tap",
+        "Past baskets are saved and can be repeated."
+      ],
+      [
+        "Substitutions",
+        "Suggest a replacement when something is out of stock."
+      ],
+      [
+        "Barcode stock control",
+        "Staff scan an item to mark it unavailable."
+      ],
+      [
+        "Online payments",
+        "UPI and cards through Razorpay, or cash on delivery."
+      ]
+    ],
+    "idealFor": [
+      "Grocers and mini-markets",
+      "Butchers and greengrocers",
+      "Farm shops"
+    ],
+    "whatsNew": "Reorder a past basket, and substitutions when an item is out of stock.",
+    "ratingDist": [
+      62,
+      22,
+      9,
+      4,
+      3
+    ],
+    "aspects": [
+      {
+        "label": "Design",
+        "value": 4.7
+      },
+      {
+        "label": "Ease of use",
+        "value": 4.4
+      },
+      {
+        "label": "Build quality",
+        "value": 4.5
+      },
+      {
+        "label": "Developer support",
+        "value": 4.8
+      }
+    ],
+    "reviews": [
+      {
+        "name": "Kavya R.",
+        "rating": 5,
+        "used": "hired",
+        "text": "We hired the developer to connect it to our own backend. Clear communication and delivered on the date they promised.",
+        "date": "2026-12-09"
+      },
+      {
+        "name": "Rahul V.",
+        "rating": 4,
+        "used": "hired",
+        "text": "Solid starting point. I needed one extra screen, messaged the developer and had a quote the next morning.",
+        "date": "2026-11-27"
+      },
+      {
+        "name": "Farah A.",
+        "rating": 5,
+        "used": "customised",
+        "text": "Saved us weeks. The theme tokens meant our rebrand was a single edit.",
+        "date": "2026-11-14"
+      },
+      {
+        "name": "Arjun M.",
+        "rating": 4,
+        "used": "as-is",
+        "text": "Works well on older Android phones too. Would love a tablet layout, but everything else is where I expected it.",
+        "date": "2026-10-30"
+      }
+    ]
+  },
+  {
+    "sponsored": false,
+    "platforms": [
+      "android",
+      "ios"
+    ],
+    "slug": "courier-loop",
+    "name": "Courier Loop",
+    "tagline": "Route list and proof of delivery for drivers",
+    "category": "business",
+    "developer": "karan-malhotra",
+    "icon": "Truck",
+    "colors": [
+      "#fbbf24",
+      "#b45309"
+    ],
+    "screens": [
+      "map",
+      "list",
+      "detail"
+    ],
+    "allowClone": false,
+    "rating": 4.4,
+    "ratingCount": 87,
+    "clones": 0,
+    "weeklyViews": 1800,
+    "publishedAt": "2026-08-25",
+    "updatedAt": "2026-11-08",
+    "version": "1.3.0",
+    "size": "17 MB",
+    "screenCount": 13,
+    "logicBlocks": 211,
+    "integrations": [
+      "Maps",
+      "Camera",
+      "REST API",
+      "Local storage"
+    ],
+    "tags": [
+      "Routes",
+      "Proof of delivery",
+      "Signatures"
+    ],
+    "description": [
+      "Courier Loop is the driver side of a delivery operation. Drivers see the day's stops in order, navigate to each one and capture a photo or signature on arrival.",
+      "Failed deliveries are recorded with a reason and a photo of the door, and the dispatcher sees every status change as it happens. If the phone loses signal, proof-of-delivery photos queue up and send when it returns.",
+      "This listing is a showcase of my logistics work. The project is tied to a client's dispatch system, so it is not available to copy. Contact me if you need something similar connected to your own backend."
+    ],
+    "features": [
+      [
+        "Ordered stop list",
+        "The day's route with addresses, time windows and notes."
+      ],
+      [
+        "Turn-by-turn handoff",
+        "Open any stop in the phone's maps app."
+      ],
+      [
+        "Photo and signature",
+        "Capture proof of delivery on the spot."
+      ],
+      [
+        "Failed-delivery reasons",
+        "Not home, wrong address, refused, each with a photo."
+      ],
+      [
+        "Offline queue",
+        "Works without signal and syncs later."
+      ]
+    ],
+    "idealFor": [
+      "Courier companies",
+      "Shops with their own drivers",
+      "Field service teams"
+    ],
+    "whatsNew": "Offline queue for proof-of-delivery photos.",
+    "ratingDist": [
+      50,
+      29,
+      12,
+      5,
+      4
+    ],
+    "aspects": [
+      {
+        "label": "Design",
+        "value": 4.5
+      },
+      {
+        "label": "Ease of use",
+        "value": 4.5
+      },
+      {
+        "label": "Build quality",
+        "value": 4.3
+      },
+      {
+        "label": "Developer support",
+        "value": 4.3
+      }
+    ],
+    "reviews": [
+      {
+        "name": "Nikhil B.",
+        "rating": 4,
+        "used": "as-is",
+        "text": "Clean build, no surprises. The iOS build passed first time.",
+        "date": "2026-12-09"
+      },
+      {
+        "name": "Kavya R.",
+        "rating": 5,
+        "used": "hired",
+        "text": "We hired the developer to connect it to our own backend. Clear communication and delivered on the date they promised.",
+        "date": "2026-11-27"
+      },
+      {
+        "name": "Rahul V.",
+        "rating": 4,
+        "used": "hired",
+        "text": "Solid starting point. I needed one extra screen, messaged the developer and had a quote the next morning.",
+        "date": "2026-11-14"
+      },
+      {
+        "name": "Farah A.",
+        "rating": 5,
+        "used": "customised",
+        "text": "Saved us weeks. The theme tokens meant our rebrand was a single edit.",
+        "date": "2026-10-30"
+      }
+    ]
+  },
+  {
+    "sponsored": false,
+    "platforms": [
+      "android",
+      "ios"
+    ],
+    "slug": "ledgerlite",
+    "name": "Ledgerlite",
+    "tagline": "Invoices and payment reminders for freelancers",
+    "category": "finance",
+    "developer": "meera-nair",
+    "icon": "ReceiptText",
+    "colors": [
+      "#2dd4bf",
+      "#0f766e"
+    ],
+    "screens": [
+      "list",
+      "detail",
+      "chart"
+    ],
+    "allowClone": false,
+    "rating": 4.6,
+    "ratingCount": 119,
+    "clones": 0,
+    "weeklyViews": 2300,
+    "publishedAt": "2026-06-30",
+    "updatedAt": "2026-10-22",
+    "version": "1.9.4",
+    "size": "10 MB",
+    "screenCount": 14,
+    "logicBlocks": 198,
+    "integrations": [
+      "Firestore",
+      "REST API",
+      "Share sheet"
+    ],
+    "tags": [
+      "Invoices",
+      "Clients",
+      "Reminders",
+      "PDF"
+    ],
+    "description": [
+      "Create an invoice in under a minute, send it as a PDF and let the app chase late payers politely. Ledgerlite is built for people who would rather be doing the work than the paperwork.",
+      "Clients, line items and tax rates are saved as you go, so the second invoice to the same client takes seconds. Recurring invoices send themselves on the day you choose.",
+      "A year-to-date view shows what has been invoiced, what has been paid and what is overdue, which makes tax time considerably less painful.",
+      "Listed as a portfolio piece. I build custom versions with your tax rules, numbering and branding. Get in touch for a quote."
+    ],
+    "features": [
+      [
+        "One-minute invoices",
+        "Saved clients and line items fill in most of the form."
+      ],
+      [
+        "PDF and share",
+        "Send by email or any messaging app from the share sheet."
+      ],
+      [
+        "Polite reminders",
+        "Automatic nudges at 3, 7 and 14 days overdue."
+      ],
+      [
+        "Recurring invoices",
+        "Monthly retainers go out without you."
+      ],
+      [
+        "Income overview",
+        "Invoiced, paid and overdue for the year so far."
+      ]
+    ],
+    "idealFor": [
+      "Freelancers",
+      "Consultants",
+      "Small businesses"
+    ],
+    "whatsNew": "Recurring invoices and a year-to-date income chart.",
+    "ratingDist": [
+      62,
+      22,
+      9,
+      4,
+      3
+    ],
+    "aspects": [
+      {
+        "label": "Design",
+        "value": 4.7
+      },
+      {
+        "label": "Ease of use",
+        "value": 4.5
+      },
+      {
+        "label": "Build quality",
+        "value": 4.5
+      },
+      {
+        "label": "Developer support",
+        "value": 4.7
+      }
+    ],
+    "reviews": [
+      {
+        "name": "Sneha K.",
+        "rating": 5,
+        "used": "as-is",
+        "text": "Exactly what the screenshots show. Installed the build, added our details and it was ready for customers.",
+        "date": "2026-12-09"
+      },
+      {
+        "name": "Nikhil B.",
+        "rating": 4,
+        "used": "as-is",
+        "text": "Clean build, no surprises. The iOS build passed first time.",
+        "date": "2026-11-27"
+      },
+      {
+        "name": "Kavya R.",
+        "rating": 5,
+        "used": "hired",
+        "text": "We hired the developer to connect it to our own backend. Clear communication and delivered on the date they promised.",
+        "date": "2026-11-14"
+      },
+      {
+        "name": "Rahul V.",
+        "rating": 4,
+        "used": "hired",
+        "text": "Solid starting point. I needed one extra screen, messaged the developer and had a quote the next morning.",
+        "date": "2026-10-30"
+      }
+    ]
+  },
+  {
+    "sponsored": false,
+    "platforms": [
+      "android",
+      "ios"
+    ],
+    "slug": "quizbloom",
+    "name": "Quizbloom",
+    "tagline": "Live classroom quizzes with instant results",
+    "category": "education",
+    "developer": "ishita-desai",
+    "icon": "Lightbulb",
+    "colors": [
+      "#f472b6",
+      "#be185d"
+    ],
+    "screens": [
+      "detail",
+      "chart",
+      "list",
+      "profile"
+    ],
+    "allowClone": true,
+    "rating": 4.7,
+    "ratingCount": 264,
+    "clones": 1105,
+    "weeklyViews": 5300,
+    "publishedAt": "2026-04-28",
+    "updatedAt": "2026-12-06",
+    "version": "2.4.0",
+    "size": "12 MB",
+    "screenCount": 18,
+    "logicBlocks": 263,
+    "integrations": [
+      "Firestore",
+      "Firebase Auth",
+      "Socket"
+    ],
+    "tags": [
+      "Quizzes",
+      "Leaderboard",
+      "Teacher mode"
+    ],
+    "description": [
+      "Teachers start a quiz, students join with a six-letter code and answer on their own phones. Results appear as soon as the last answer is in, so the class can talk about the question while it is still fresh.",
+      "Question sets can be reused, shuffled and shared between teachers. Questions can include an image, and each one has its own time limit.",
+      "After a quiz, the teacher sees which questions most of the class got wrong, which is a quick signal for what to revisit. Students can replay any set in practice mode on their own.",
+      "The leaderboard is optional for classes that prefer a calmer room. The whole app is translated into English, Hindi and Marathi, and it is tested on low-end Android phones."
+    ],
+    "features": [
+      [
+        "Join with a code",
+        "No student accounts needed; a six-letter code is enough."
+      ],
+      [
+        "Instant results",
+        "Scores and the correct answer after every question."
+      ],
+      [
+        "Reusable question sets",
+        "Build once, shuffle and share with colleagues."
+      ],
+      [
+        "Class insights",
+        "See the questions most students missed."
+      ],
+      [
+        "Practice mode",
+        "Students replay sets at their own pace."
+      ],
+      [
+        "Three languages",
+        "English, Hindi and Marathi out of the box."
+      ]
+    ],
+    "idealFor": [
+      "School teachers",
+      "Tutors and coaching centres",
+      "Workshop trainers"
+    ],
+    "whatsNew": "Image questions and a practice mode students can run on their own.",
+    "ratingDist": [
+      68,
+      19,
+      7,
+      3,
+      3
+    ],
+    "aspects": [
+      {
+        "label": "Design",
+        "value": 4.8
+      },
+      {
+        "label": "Ease of use",
+        "value": 4.7
+      },
+      {
+        "label": "Build quality",
+        "value": 4.6
+      },
+      {
+        "label": "Developer support",
+        "value": 4.7
+      }
+    ],
+    "reviews": [
+      {
+        "name": "Vikram T.",
+        "rating": 3,
+        "used": "customised",
+        "text": "Good structure, though I had to rework the onboarding for my use case. The developer answered my questions quickly.",
+        "date": "2026-12-09"
+      },
+      {
+        "name": "Sneha K.",
+        "rating": 5,
+        "used": "as-is",
+        "text": "Exactly what the screenshots show. Installed the build, added our details and it was ready for customers.",
+        "date": "2026-11-27"
+      },
+      {
+        "name": "Nikhil B.",
+        "rating": 4,
+        "used": "as-is",
+        "text": "Clean build, no surprises. The iOS build passed first time.",
+        "date": "2026-11-14"
+      },
+      {
+        "name": "Kavya R.",
+        "rating": 5,
+        "used": "hired",
+        "text": "We hired the developer to connect it to our own backend. Clear communication and delivered on the date they promised.",
+        "date": "2026-10-30"
+      }
+    ]
+  },
+  {
+    "sponsored": false,
+    "platforms": [
+      "android",
+      "ios"
+    ],
+    "slug": "flashdeck",
+    "name": "Flashdeck",
+    "tagline": "Flashcards that come back when you are about to forget",
+    "category": "education",
+    "developer": "ishita-desai",
+    "icon": "Layers",
+    "colors": [
+      "#c084fc",
+      "#7e22ce"
+    ],
+    "screens": [
+      "detail",
+      "feed",
+      "chart"
+    ],
+    "allowClone": true,
+    "rating": 4.5,
+    "ratingCount": 96,
+    "clones": 430,
+    "weeklyViews": 2100,
+    "publishedAt": "2026-09-14",
+    "updatedAt": "2026-11-25",
+    "version": "1.2.1",
+    "size": "7 MB",
+    "screenCount": 9,
+    "logicBlocks": 142,
+    "integrations": [
+      "Local storage"
+    ],
+    "tags": [
+      "Spaced repetition",
+      "Decks",
+      "Offline"
+    ],
+    "description": [
+      "Flashdeck schedules each card using a simple spaced-repetition rule, so a ten-minute session covers what you most need to see. Cards you know well drift further apart; cards you miss come back tomorrow.",
+      "Decks are organised by subject, and a daily goal keeps sessions short enough to actually do. A progress screen shows how many cards are new, learning and mastered.",
+      "Everything is stored on the device. There is no account and no backend to configure, which makes this the simplest project on the marketplace to ship under your own name."
+    ],
+    "features": [
+      [
+        "Spaced repetition",
+        "Cards return just before you would forget them."
+      ],
+      [
+        "Decks by subject",
+        "Keep languages, exams and trivia separate."
+      ],
+      [
+        "Daily goal",
+        "A small, fixed number of cards per day."
+      ],
+      [
+        "CSV import",
+        "Bring in decks from a spreadsheet."
+      ],
+      [
+        "Fully offline",
+        "No sign-in, no server."
+      ]
+    ],
+    "idealFor": [
+      "Students",
+      "Language learners",
+      "Exam preparation"
+    ],
+    "whatsNew": "Import decks from a CSV file.",
+    "ratingDist": [
+      56,
+      26,
+      10,
+      4,
+      4
+    ],
+    "aspects": [
+      {
+        "label": "Design",
+        "value": 4.6
+      },
+      {
+        "label": "Ease of use",
+        "value": 4.6
+      },
+      {
+        "label": "Build quality",
+        "value": 4.4
+      },
+      {
+        "label": "Developer support",
+        "value": 4.4
+      }
+    ],
+    "reviews": [
+      {
+        "name": "Priya S.",
+        "rating": 5,
+        "used": "customised",
+        "text": "Changed the colours and copy on a Friday and had it on my phone the same evening. The logic blocks are tidy and easy to follow.",
+        "date": "2026-12-09"
+      },
+      {
+        "name": "Vikram T.",
+        "rating": 3,
+        "used": "customised",
+        "text": "Good structure, though I had to rework the onboarding for my use case. The developer answered my questions quickly.",
+        "date": "2026-11-27"
+      },
+      {
+        "name": "Sneha K.",
+        "rating": 5,
+        "used": "as-is",
+        "text": "Exactly what the screenshots show. Installed the build, added our details and it was ready for customers.",
+        "date": "2026-11-14"
+      },
+      {
+        "name": "Nikhil B.",
+        "rating": 4,
+        "used": "as-is",
+        "text": "Clean build, no surprises. The iOS build passed first time.",
+        "date": "2026-10-30"
+      }
+    ]
+  },
+  {
+    "sponsored": false,
+    "platforms": [
+      "android",
+      "ios"
+    ],
+    "slug": "repcount",
+    "name": "Repcount",
+    "tagline": "Workout plans, rest timers and progress charts",
+    "category": "health-fitness",
+    "developer": "rohan-mehta",
+    "icon": "Dumbbell",
+    "colors": [
+      "#4ade80",
+      "#15803d"
+    ],
+    "screens": [
+      "chart",
+      "list",
+      "player",
+      "profile"
+    ],
+    "allowClone": true,
+    "rating": 4.8,
+    "ratingCount": 507,
+    "clones": 2050,
+    "weeklyViews": 8800,
+    "publishedAt": "2026-01-20",
+    "updatedAt": "2026-12-08",
+    "version": "5.1.0",
+    "size": "13 MB",
+    "screenCount": 21,
+    "logicBlocks": 334,
+    "integrations": [
+      "Local storage",
+      "Firebase Auth",
+      "Firestore",
+      "In-app purchases"
+    ],
+    "tags": [
+      "Workout plans",
+      "Rest timer",
+      "Personal records"
+    ],
+    "description": [
+      "Repcount is a gym log that stays out of the way. Pick a plan, tap through your sets and let the rest timer tell you when to go again. Logging a set takes one tap, because the app remembers what you lifted last time.",
+      "Plans are built from a library of exercises with short form notes. You can follow a ready-made plan, edit one, or build your own split from scratch.",
+      "Progress charts show volume and personal records per exercise, and a weekly summary tells you whether you are doing more than last week.",
+      "Coach mode lets a trainer publish plans to clients and see their completed sessions, with an optional subscription through in-app purchases. Many trainers release Repcount under their own name with their own plans inside."
+    ],
+    "features": [
+      [
+        "One-tap set logging",
+        "Last session's weights and reps are pre-filled."
+      ],
+      [
+        "Rest timer",
+        "Starts automatically and buzzes when it is time."
+      ],
+      [
+        "Exercise library",
+        "Movements with form notes, grouped by muscle."
+      ],
+      [
+        "Progress charts",
+        "Volume and personal records for every exercise."
+      ],
+      [
+        "Coach mode",
+        "Publish plans to clients and follow their sessions."
+      ],
+      [
+        "Subscriptions",
+        "Optional paid plans through in-app purchases."
+      ]
+    ],
+    "idealFor": [
+      "Personal trainers",
+      "Gyms and studios",
+      "People who lift"
+    ],
+    "whatsNew": "Coach mode: publish plans to clients and see their completed sessions.",
+    "ratingDist": [
+      74,
+      15,
+      6,
+      3,
+      2
+    ],
+    "aspects": [
+      {
+        "label": "Design",
+        "value": 4.9
+      },
+      {
+        "label": "Ease of use",
+        "value": 4.6
+      },
+      {
+        "label": "Build quality",
+        "value": 4.7
+      },
+      {
+        "label": "Developer support",
+        "value": 5
+      }
+    ],
+    "reviews": [
+      {
+        "name": "Arjun M.",
+        "rating": 4,
+        "used": "as-is",
+        "text": "Works well on older Android phones too. Would love a tablet layout, but everything else is where I expected it.",
+        "date": "2026-12-09"
+      },
+      {
+        "name": "Priya S.",
+        "rating": 5,
+        "used": "customised",
+        "text": "Changed the colours and copy on a Friday and had it on my phone the same evening. The logic blocks are tidy and easy to follow.",
+        "date": "2026-11-27"
+      },
+      {
+        "name": "Vikram T.",
+        "rating": 3,
+        "used": "customised",
+        "text": "Good structure, though I had to rework the onboarding for my use case. The developer answered my questions quickly.",
+        "date": "2026-11-14"
+      },
+      {
+        "name": "Sneha K.",
+        "rating": 5,
+        "used": "as-is",
+        "text": "Exactly what the screenshots show. Installed the build, added our details and it was ready for customers.",
+        "date": "2026-10-30"
+      }
+    ]
+  },
+  {
+    "sponsored": false,
+    "platforms": [
+      "android",
+      "ios"
+    ],
+    "slug": "streakly",
+    "name": "Streakly",
+    "tagline": "A calm habit tracker with weekly reviews",
+    "category": "health-fitness",
+    "developer": "rohan-mehta",
+    "icon": "Flame",
+    "colors": [
+      "#fb7185",
+      "#be123c"
+    ],
+    "screens": [
+      "calendar",
+      "chart",
+      "list"
+    ],
+    "allowClone": true,
+    "rating": 4.6,
+    "ratingCount": 178,
+    "clones": 870,
+    "weeklyViews": 3600,
+    "publishedAt": "2026-06-03",
+    "updatedAt": "2026-11-12",
+    "version": "1.8.0",
+    "size": "8 MB",
+    "screenCount": 10,
+    "logicBlocks": 127,
+    "integrations": [
+      "Local storage",
+      "Push notifications"
+    ],
+    "tags": [
+      "Habits",
+      "Streaks",
+      "Reminders"
+    ],
+    "description": [
+      "Add the habits you care about, tick them off and watch the calendar fill in. Streakly is deliberately quiet: no points, no confetti, just an honest record of what you did.",
+      "Habits can be daily, on certain weekdays or a number of times per week. Planned rest days and holidays can be skipped without breaking a streak.",
+      "A short weekly review asks what helped and what got in the way, and keeps your answers so you can spot patterns. Reminders are set per habit and respect quiet hours."
+    ],
+    "features": [
+      [
+        "Flexible schedules",
+        "Daily, chosen weekdays or times per week."
+      ],
+      [
+        "Calendar view",
+        "A month at a glance for every habit."
+      ],
+      [
+        "Skip days",
+        "Rest days and holidays do not break a streak."
+      ],
+      [
+        "Weekly review",
+        "Two short questions, saved week by week."
+      ],
+      [
+        "Per-habit reminders",
+        "With quiet hours."
+      ]
+    ],
+    "idealFor": [
+      "Wellness coaches",
+      "Habit programmes",
+      "Personal use"
+    ],
+    "whatsNew": "Skip days that don't break a streak, for rest days and holidays.",
+    "ratingDist": [
+      62,
+      22,
+      9,
+      4,
+      3
+    ],
+    "aspects": [
+      {
+        "label": "Design",
+        "value": 4.7
+      },
+      {
+        "label": "Ease of use",
+        "value": 4.7
+      },
+      {
+        "label": "Build quality",
+        "value": 4.5
+      },
+      {
+        "label": "Developer support",
+        "value": 4.5
+      }
+    ],
+    "reviews": [
+      {
+        "name": "Farah A.",
+        "rating": 5,
+        "used": "customised",
+        "text": "Saved us weeks. The theme tokens meant our rebrand was a single edit.",
+        "date": "2026-12-09"
+      },
+      {
+        "name": "Arjun M.",
+        "rating": 4,
+        "used": "as-is",
+        "text": "Works well on older Android phones too. Would love a tablet layout, but everything else is where I expected it.",
+        "date": "2026-11-27"
+      },
+      {
+        "name": "Priya S.",
+        "rating": 5,
+        "used": "customised",
+        "text": "Changed the colours and copy on a Friday and had it on my phone the same evening. The logic blocks are tidy and easy to follow.",
+        "date": "2026-11-14"
+      },
+      {
+        "name": "Vikram T.",
+        "rating": 3,
+        "used": "customised",
+        "text": "Good structure, though I had to rework the onboarding for my use case. The developer answered my questions quickly.",
+        "date": "2026-10-30"
+      }
+    ]
+  },
+  {
+    "sponsored": false,
+    "platforms": [
+      "android",
+      "ios"
+    ],
+    "slug": "wayfarer-guides",
+    "name": "Wayfarer Guides",
+    "tagline": "Offline city guides with walking routes",
+    "category": "travel",
+    "developer": "yash-rathore",
+    "icon": "Compass",
+    "colors": [
+      "#38bdf8",
+      "#0369a1"
+    ],
+    "screens": [
+      "map",
+      "feed",
+      "detail"
+    ],
+    "allowClone": true,
+    "rating": 4.7,
+    "ratingCount": 203,
+    "clones": 690,
+    "weeklyViews": 4200,
+    "publishedAt": "2026-07-22",
+    "updatedAt": "2026-12-02",
+    "version": "2.0.0",
+    "size": "21 MB",
+    "screenCount": 15,
+    "logicBlocks": 189,
+    "integrations": [
+      "Maps",
+      "Local storage",
+      "REST API"
+    ],
+    "tags": [
+      "City guide",
+      "Walking routes",
+      "Offline maps"
+    ],
+    "description": [
+      "A guide app for a city, a neighbourhood or a single venue. Places are grouped into themed walks, each with a map, photos, opening hours and a short story about why it is worth the stop.",
+      "Guides download for offline use, which matters when visitors are roaming or underground. The map shows where you are on the route and how far the next stop is.",
+      "Audio stops let visitors listen as they walk instead of reading from the screen. Visitors can save places to a personal list and share a walk with friends.",
+      "Content is loaded from a simple feed, so a tourism office or tour operator can add places without republishing the app. English and Hindi are included."
+    ],
+    "features": [
+      [
+        "Themed walks",
+        "Routes with stops, distances and walking time."
+      ],
+      [
+        "Offline guides",
+        "Maps, text and photos available without data."
+      ],
+      [
+        "Audio stops",
+        "Narration that plays as you reach each place."
+      ],
+      [
+        "Saved places",
+        "A personal shortlist for the trip."
+      ],
+      [
+        "Content feed",
+        "Add places without shipping an update."
+      ]
+    ],
+    "idealFor": [
+      "Tour operators",
+      "Tourism offices",
+      "Museums and campuses"
+    ],
+    "whatsNew": "Audio stops for walking routes.",
+    "ratingDist": [
+      68,
+      19,
+      7,
+      3,
+      3
+    ],
+    "aspects": [
+      {
+        "label": "Design",
+        "value": 4.8
+      },
+      {
+        "label": "Ease of use",
+        "value": 4.6
+      },
+      {
+        "label": "Build quality",
+        "value": 4.6
+      },
+      {
+        "label": "Developer support",
+        "value": 4.8
+      }
+    ],
+    "reviews": [
+      {
+        "name": "Rahul V.",
+        "rating": 4,
+        "used": "hired",
+        "text": "Solid starting point. I needed one extra screen, messaged the developer and had a quote the next morning.",
+        "date": "2026-12-09"
+      },
+      {
+        "name": "Farah A.",
+        "rating": 5,
+        "used": "customised",
+        "text": "Saved us weeks. The theme tokens meant our rebrand was a single edit.",
+        "date": "2026-11-27"
+      },
+      {
+        "name": "Arjun M.",
+        "rating": 4,
+        "used": "as-is",
+        "text": "Works well on older Android phones too. Would love a tablet layout, but everything else is where I expected it.",
+        "date": "2026-11-14"
+      },
+      {
+        "name": "Priya S.",
+        "rating": 5,
+        "used": "customised",
+        "text": "Changed the colours and copy on a Friday and had it on my phone the same evening. The logic blocks are tidy and easy to follow.",
+        "date": "2026-10-30"
+      }
+    ]
+  },
+  {
+    "sponsored": false,
+    "platforms": [
+      "android",
+      "ios"
+    ],
+    "slug": "festpass",
+    "name": "Festpass",
+    "tagline": "Festival line-up, personal schedule and gate tickets",
+    "category": "travel",
+    "developer": "yash-rathore",
+    "icon": "Tent",
+    "colors": [
+      "#f59e0b",
+      "#9a3412"
+    ],
+    "screens": [
+      "calendar",
+      "feed",
+      "detail"
+    ],
+    "allowClone": false,
+    "rating": 4.3,
+    "ratingCount": 64,
+    "clones": 0,
+    "weeklyViews": 1500,
+    "publishedAt": "2026-09-30",
+    "updatedAt": "2026-10-18",
+    "version": "1.1.0",
+    "size": "19 MB",
+    "screenCount": 12,
+    "logicBlocks": 164,
+    "integrations": [
+      "Maps",
+      "Barcode scanner",
+      "Push notifications"
+    ],
+    "tags": [
+      "Events",
+      "Tickets",
+      "Schedule"
+    ],
+    "description": [
+      "Built for a three-day music festival: the line-up by stage and by day, a personal schedule with clash warnings, a site map and scannable gate tickets.",
+      "Visitors star the acts they want to see and get a reminder fifteen minutes before each one. Organisers can push announcements for stage changes or weather.",
+      "Shown here as an example of my event work. I tailor it per event, so contact me with your dates and I will tell you what is possible."
+    ],
+    "features": [
+      [
+        "Line-up by stage",
+        "Browse by day, stage or genre."
+      ],
+      [
+        "Personal schedule",
+        "Starred acts with clash warnings."
+      ],
+      [
+        "Gate tickets",
+        "Scannable codes stored on the phone."
+      ],
+      [
+        "Site map",
+        "Stages, food, water and first aid."
+      ],
+      [
+        "Announcements",
+        "Push messages from the organisers."
+      ]
+    ],
+    "idealFor": [
+      "Music festivals",
+      "Conferences",
+      "Sports events"
+    ],
+    "whatsNew": "Clash warnings when two saved acts overlap.",
+    "ratingDist": [
+      43,
+      33,
+      13,
+      6,
+      5
+    ],
+    "aspects": [
+      {
+        "label": "Design",
+        "value": 4.4
+      },
+      {
+        "label": "Ease of use",
+        "value": 4.3
+      },
+      {
+        "label": "Build quality",
+        "value": 4.2
+      },
+      {
+        "label": "Developer support",
+        "value": 4.3
+      }
+    ],
+    "reviews": [
+      {
+        "name": "Kavya R.",
+        "rating": 5,
+        "used": "hired",
+        "text": "We hired the developer to connect it to our own backend. Clear communication and delivered on the date they promised.",
+        "date": "2026-12-09"
+      },
+      {
+        "name": "Rahul V.",
+        "rating": 4,
+        "used": "hired",
+        "text": "Solid starting point. I needed one extra screen, messaged the developer and had a quote the next morning.",
+        "date": "2026-11-27"
+      },
+      {
+        "name": "Farah A.",
+        "rating": 5,
+        "used": "customised",
+        "text": "Saved us weeks. The theme tokens meant our rebrand was a single edit.",
+        "date": "2026-11-14"
+      },
+      {
+        "name": "Arjun M.",
+        "rating": 4,
+        "used": "as-is",
+        "text": "Works well on older Android phones too. Would love a tablet layout, but everything else is where I expected it.",
+        "date": "2026-10-30"
+      }
+    ]
+  },
+  {
+    "sponsored": false,
+    "platforms": [
+      "android",
+      "ios"
+    ],
+    "slug": "onelist",
+    "name": "Onelist",
+    "tagline": "One list. Today's tasks, nothing else",
+    "category": "productivity",
+    "developer": "ananya-iyer",
+    "icon": "ListChecks",
+    "colors": [
+      "#a78bfa",
+      "#5b21b6"
+    ],
+    "screens": [
+      "list",
+      "detail",
+      "profile"
+    ],
+    "allowClone": true,
+    "rating": 4.9,
+    "ratingCount": 321,
+    "clones": 1480,
+    "weeklyViews": 6900,
+    "publishedAt": "2026-03-05",
+    "updatedAt": "2026-11-28",
+    "version": "2.2.0",
+    "size": "5 MB",
+    "screenCount": 6,
+    "logicBlocks": 74,
+    "integrations": [
+      "Local storage"
+    ],
+    "tags": [
+      "To-do",
+      "Minimal",
+      "Offline"
+    ],
+    "description": [
+      "Onelist shows only what you plan to do today. There are no projects, labels or priorities to manage, just a short list and the satisfaction of clearing it.",
+      "Anything unfinished rolls over quietly to tomorrow. Anything older than a week asks whether it still matters, which keeps the list from turning into a guilt pile.",
+      "With six screens and 74 logic blocks it is also the easiest project here to read from start to finish, and a good first one to open if you are learning how Duddy apps are put together."
+    ],
+    "features": [
+      [
+        "Today only",
+        "One list, nothing to organise."
+      ],
+      [
+        "Quiet rollover",
+        "Unfinished tasks move to tomorrow on their own."
+      ],
+      [
+        "Stale-task check",
+        "Week-old tasks ask to be kept or dropped."
+      ],
+      [
+        "Home screen widget",
+        "See and tick tasks without opening the app."
+      ],
+      [
+        "Fully offline",
+        "Everything stays on the device."
+      ]
+    ],
+    "idealFor": [
+      "Personal use",
+      "First-time Duddy builders",
+      "A base for a custom task app"
+    ],
+    "whatsNew": "Home screen widget and a darker dark theme.",
+    "ratingDist": [
+      81,
+      11,
+      4,
+      2,
+      2
+    ],
+    "aspects": [
+      {
+        "label": "Design",
+        "value": 5
+      },
+      {
+        "label": "Ease of use",
+        "value": 5
+      },
+      {
+        "label": "Build quality",
+        "value": 4.8
+      },
+      {
+        "label": "Developer support",
+        "value": 4.8
+      }
+    ],
+    "reviews": [
+      {
+        "name": "Nikhil B.",
+        "rating": 4,
+        "used": "as-is",
+        "text": "Clean build, no surprises. The iOS build passed first time.",
+        "date": "2026-12-09"
+      },
+      {
+        "name": "Kavya R.",
+        "rating": 5,
+        "used": "hired",
+        "text": "We hired the developer to connect it to our own backend. Clear communication and delivered on the date they promised.",
+        "date": "2026-11-27"
+      },
+      {
+        "name": "Rahul V.",
+        "rating": 4,
+        "used": "hired",
+        "text": "Solid starting point. I needed one extra screen, messaged the developer and had a quote the next morning.",
+        "date": "2026-11-14"
+      },
+      {
+        "name": "Farah A.",
+        "rating": 5,
+        "used": "customised",
+        "text": "Saved us weeks. The theme tokens meant our rebrand was a single edit.",
+        "date": "2026-10-30"
+      }
+    ]
+  },
+  {
+    "sponsored": false,
+    "platforms": [
+      "android",
+      "ios"
+    ],
+    "slug": "focus-hour",
+    "name": "Focus Hour",
+    "tagline": "A focus timer that keeps a record of deep work",
+    "category": "productivity",
+    "developer": "ananya-iyer",
+    "icon": "Timer",
+    "colors": [
+      "#f97316",
+      "#7c2d12"
+    ],
+    "screens": [
+      "player",
+      "chart",
+      "list"
+    ],
+    "allowClone": true,
+    "rating": 4.6,
+    "ratingCount": 142,
+    "clones": 610,
+    "weeklyViews": 3100,
+    "publishedAt": "2026-10-12",
+    "updatedAt": "2026-12-10",
+    "version": "1.0.3",
+    "size": "6 MB",
+    "screenCount": 7,
+    "logicBlocks": 98,
+    "integrations": [
+      "Local storage",
+      "Push notifications"
+    ],
+    "tags": [
+      "Pomodoro",
+      "Focus",
+      "Statistics"
+    ],
+    "description": [
+      "Set a length, start the timer and put the phone down. Focus Hour logs each session against a project so you can see where your week actually went.",
+      "Sessions can follow the classic 25-and-5 rhythm or any length you prefer. Break reminders are gentle, and the timer keeps running if you lock the phone.",
+      "The statistics screen favours trends over totals: which days you focus best, which projects get your attention and how this week compares with the last."
+    ],
+    "features": [
+      [
+        "Custom session lengths",
+        "Classic pomodoro or your own rhythm."
+      ],
+      [
+        "Project tags",
+        "Log each session against a project."
+      ],
+      [
+        "Gentle break reminders",
+        "A soft nudge, not an alarm."
+      ],
+      [
+        "Weekly trends",
+        "Best days, top projects, week-on-week change."
+      ],
+      [
+        "Works locked",
+        "The timer continues in the background."
+      ]
+    ],
+    "idealFor": [
+      "Students",
+      "Freelancers",
+      "Remote teams"
+    ],
+    "whatsNew": "Tag sessions by project.",
+    "ratingDist": [
+      62,
+      22,
+      9,
+      4,
+      3
+    ],
+    "aspects": [
+      {
+        "label": "Design",
+        "value": 4.7
+      },
+      {
+        "label": "Ease of use",
+        "value": 4.4
+      },
+      {
+        "label": "Build quality",
+        "value": 4.5
+      },
+      {
+        "label": "Developer support",
+        "value": 4.8
+      }
+    ],
+    "reviews": [
+      {
+        "name": "Sneha K.",
+        "rating": 5,
+        "used": "as-is",
+        "text": "Exactly what the screenshots show. Installed the build, added our details and it was ready for customers.",
+        "date": "2026-12-09"
+      },
+      {
+        "name": "Nikhil B.",
+        "rating": 4,
+        "used": "as-is",
+        "text": "Clean build, no surprises. The iOS build passed first time.",
+        "date": "2026-11-27"
+      },
+      {
+        "name": "Kavya R.",
+        "rating": 5,
+        "used": "hired",
+        "text": "We hired the developer to connect it to our own backend. Clear communication and delivered on the date they promised.",
+        "date": "2026-11-14"
+      },
+      {
+        "name": "Rahul V.",
+        "rating": 4,
+        "used": "hired",
+        "text": "Solid starting point. I needed one extra screen, messaged the developer and had a quote the next morning.",
+        "date": "2026-10-30"
+      }
+    ]
+  },
+  {
+    "sponsored": false,
+    "platforms": [
+      "android",
+      "ios"
+    ],
+    "slug": "sitecheck",
+    "name": "Sitecheck",
+    "tagline": "Inspection checklists that work without signal",
+    "category": "business",
+    "developer": "divya-reddy",
+    "icon": "ClipboardCheck",
+    "colors": [
+      "#facc15",
+      "#854d0e"
+    ],
+    "screens": [
+      "list",
+      "detail",
+      "chart"
+    ],
+    "allowClone": false,
+    "rating": 4.5,
+    "ratingCount": 73,
+    "clones": 0,
+    "weeklyViews": 1700,
+    "publishedAt": "2026-08-07",
+    "updatedAt": "2026-11-21",
+    "version": "2.5.1",
+    "size": "16 MB",
+    "screenCount": 17,
+    "logicBlocks": 276,
+    "integrations": [
+      "Camera",
+      "Barcode scanner",
+      "REST API",
+      "Local storage"
+    ],
+    "tags": [
+      "Checklists",
+      "Photos",
+      "Offline sync",
+      "Reports"
+    ],
+    "description": [
+      "Inspectors work through a checklist, attach photos and notes to any failed item and sign off on site. Reports sync when the phone is back online, so a basement or a rural site is no obstacle.",
+      "Checklists are assigned per site and per visit type. Scanning an asset tag opens the right checklist for that piece of equipment, and failed items carry over to the next visit until they are resolved.",
+      "Managers get a summary report per site with pass rates, open issues and annotated photos, ready to send to a client.",
+      "I configure checklists and reporting for each client, so this project is shown for reference. Message me to discuss your process."
+    ],
+    "features": [
+      [
+        "Offline checklists",
+        "Complete an inspection with no connection."
+      ],
+      [
+        "Photos with annotations",
+        "Mark up a picture to show exactly what failed."
+      ],
+      [
+        "Asset tag scanning",
+        "Scan a code to open the right checklist."
+      ],
+      [
+        "Carry-over issues",
+        "Open items follow the site until fixed."
+      ],
+      [
+        "Site reports",
+        "Pass rates and open issues in one summary."
+      ]
+    ],
+    "idealFor": [
+      "Facilities management",
+      "Construction and safety",
+      "Equipment servicing"
+    ],
+    "whatsNew": "Photo annotations and a summary report per site.",
+    "ratingDist": [
+      56,
+      26,
+      10,
+      4,
+      4
+    ],
+    "aspects": [
+      {
+        "label": "Design",
+        "value": 4.6
+      },
+      {
+        "label": "Ease of use",
+        "value": 4.6
+      },
+      {
+        "label": "Build quality",
+        "value": 4.4
+      },
+      {
+        "label": "Developer support",
+        "value": 4.4
+      }
+    ],
+    "reviews": [
+      {
+        "name": "Vikram T.",
+        "rating": 3,
+        "used": "customised",
+        "text": "Good structure, though I had to rework the onboarding for my use case. The developer answered my questions quickly.",
+        "date": "2026-12-09"
+      },
+      {
+        "name": "Sneha K.",
+        "rating": 5,
+        "used": "as-is",
+        "text": "Exactly what the screenshots show. Installed the build, added our details and it was ready for customers.",
+        "date": "2026-11-27"
+      },
+      {
+        "name": "Nikhil B.",
+        "rating": 4,
+        "used": "as-is",
+        "text": "Clean build, no surprises. The iOS build passed first time.",
+        "date": "2026-11-14"
+      },
+      {
+        "name": "Kavya R.",
+        "rating": 5,
+        "used": "hired",
+        "text": "We hired the developer to connect it to our own backend. Clear communication and delivered on the date they promised.",
+        "date": "2026-10-30"
+      }
+    ]
+  },
+  {
+    "sponsored": false,
+    "platforms": [
+      "android",
+      "ios"
+    ],
+    "slug": "clubroom",
+    "name": "Clubroom",
+    "tagline": "Fixtures, chat and dues for sports clubs",
+    "category": "social",
+    "developer": "rohan-mehta",
+    "icon": "Users",
+    "colors": [
+      "#22d3ee",
+      "#0e7490"
+    ],
+    "screens": [
+      "chat",
+      "feed",
+      "calendar",
+      "profile"
+    ],
+    "allowClone": true,
+    "rating": 4.4,
+    "ratingCount": 109,
+    "clones": 380,
+    "weeklyViews": 2600,
+    "publishedAt": "2026-11-03",
+    "updatedAt": "2026-12-12",
+    "version": "1.0.0",
+    "size": "11 MB",
+    "screenCount": 14,
+    "logicBlocks": 205,
+    "integrations": [
+      "Firebase Auth",
+      "Firestore",
+      "Socket",
+      "Push notifications"
+    ],
+    "tags": [
+      "Group chat",
+      "Fixtures",
+      "Availability",
+      "Membership"
+    ],
+    "description": [
+      "Clubroom gives an amateur club one place for fixtures, team chat and who is available on Saturday. It replaces the tangle of group chats and spreadsheets most clubs run on.",
+      "Members mark availability for each fixture with one tap. Captains see who is in, pick a side and publish the team sheet, and everyone selected gets a notification.",
+      "Each team has its own chat, and club-wide announcements reach everyone. Treasurers can see who has paid their dues and send a reminder to those who have not."
+    ],
+    "features": [
+      [
+        "Fixture list",
+        "Dates, venues and kick-off times for every team."
+      ],
+      [
+        "One-tap availability",
+        "In, out or maybe for each match."
+      ],
+      [
+        "Team selection",
+        "Pick a side and publish the team sheet."
+      ],
+      [
+        "Team chat",
+        "A channel per team plus club announcements."
+      ],
+      [
+        "Dues tracking",
+        "See who has paid and nudge who has not."
+      ]
+    ],
+    "idealFor": [
+      "Amateur sports clubs",
+      "School teams",
+      "Hobby and social groups"
+    ],
+    "whatsNew": "First public release.",
+    "ratingDist": [
+      50,
+      29,
+      12,
+      5,
+      4
+    ],
+    "aspects": [
+      {
+        "label": "Design",
+        "value": 4.5
+      },
+      {
+        "label": "Ease of use",
+        "value": 4.3
+      },
+      {
+        "label": "Build quality",
+        "value": 4.3
+      },
+      {
+        "label": "Developer support",
+        "value": 4.5
+      }
+    ],
+    "reviews": [
+      {
+        "name": "Priya S.",
+        "rating": 5,
+        "used": "customised",
+        "text": "Changed the colours and copy on a Friday and had it on my phone the same evening. The logic blocks are tidy and easy to follow.",
+        "date": "2026-12-09"
+      },
+      {
+        "name": "Vikram T.",
+        "rating": 3,
+        "used": "customised",
+        "text": "Good structure, though I had to rework the onboarding for my use case. The developer answered my questions quickly.",
+        "date": "2026-11-27"
+      },
+      {
+        "name": "Sneha K.",
+        "rating": 5,
+        "used": "as-is",
+        "text": "Exactly what the screenshots show. Installed the build, added our details and it was ready for customers.",
+        "date": "2026-11-14"
+      },
+      {
+        "name": "Nikhil B.",
+        "rating": 4,
+        "used": "as-is",
+        "text": "Clean build, no surprises. The iOS build passed first time.",
+        "date": "2026-10-30"
+      }
+    ]
+  }
+]
