@@ -13,8 +13,8 @@ export function IconMaker() {
   const pkg = typedPkg ?? defaultPackage(appName);
 
   return (
-    <div className="mt-8 grid gap-6 lg:grid-cols-[minmax(0,1fr)_420px] lg:items-start">
-      <div className="card flex flex-col gap-5 p-6">
+    <div className="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_420px] lg:items-start">
+      <div className="card flex min-w-0 flex-col gap-5 p-5 sm:p-6">
         <div>
           <label htmlFor="maker-name" className="eyebrow mb-2 block">
             App name
@@ -32,7 +32,7 @@ export function IconMaker() {
         <IconOptions name={appName} icon={icon} setIcon={setIcon} pkg={pkg} setPkg={setTypedPkg} />
       </div>
 
-      <div className="card order-first p-6 lg:sticky lg:top-24 lg:order-last">
+      <div className="card order-first min-w-0 p-5 sm:p-6 lg:sticky lg:top-24 lg:order-last">
         <IconPreview name={appName} icon={icon} pkg={pkg} />
       </div>
     </div>
