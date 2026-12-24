@@ -12,6 +12,7 @@ const nav = [
   { href: "/apps", label: "Apps" },
   { href: "/developers", label: "Developers" },
   { href: "/publish", label: "Publish your app" },
+  { href: "/icon-maker", label: "Icon maker" },
 ];
 
 export function Logo() {
@@ -127,7 +128,7 @@ export function SiteHeader() {
         <Logo />
         <nav className="ml-4 hidden items-center gap-1 lg:flex" aria-label="Main">
           {nav.map((item) => (
-            <Link key={item.href} href={item.href} className="text-ink-2 hover:bg-surface-2 hover:text-ink rounded-lg px-3 py-2 text-sm font-medium">
+            <Link key={item.href} href={item.href} className="text-ink-2 hover:bg-surface-2 hover:text-ink rounded-lg px-3 py-2 text-sm font-medium whitespace-nowrap">
               {item.label}
             </Link>
           ))}
