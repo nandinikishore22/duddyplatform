@@ -2,11 +2,11 @@
 
 import { useState } from "react";
 import { IconOptions, IconPreview } from "./IconPicker";
-import { defaultPackage, palette } from "@/lib/appicon";
+import { defaultPackage, gradients } from "@/lib/appicon";
 
 export function IconMaker() {
   const [name, setName] = useState("My App");
-  const [icon, setIcon] = useState({ type: "letter", name: "", color: palette[0], url: "", style: "gradient" });
+  const [icon, setIcon] = useState({ type: "letter", name: "", color: gradients[0][0], color2: gradients[0][1], fill: "gradient", style: "plain", weight: "duotone", url: "" });
   // package name follows the app name until it is typed by hand
   const [typedPkg, setTypedPkg] = useState(null);
   const appName = name.trim() || "My App";

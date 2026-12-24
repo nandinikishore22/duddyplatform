@@ -1,41 +1,37 @@
 "use client";
 
 import { useRef, useState } from "react";
+import { Check, Download } from "lucide-react";
+import { choices, iconByName, iconGroups } from "./iconChoices";
 import {
-  Bell, BookOpen, Calendar, Camera, Check, CircleCheck, Clock, Coffee, Crown, Download, Dumbbell, Flame, Gamepad2, Gift, Globe,
-  GraduationCap, Heart, House, Leaf, MapPin, MessageCircle, Music, PawPrint, Plane, Play, Rocket, Scissors, ShoppingBag, ShoppingCart,
-  Sparkles, Star, Truck, User, Utensils, Wallet, Zap,
-} from "lucide-react";
-import {
-  artRatio, fillsCorners, fromHsv, iconStyles, inkFor, isPackageName, palette, photoScale, styleBackground, styleInk, toHex, toHsv,
-  toRgb,
+  artRatio, fillLine, fromHsv, gradients, iconStyles, iconWeights, inkFor, isPackageName, lookOf, mix, palette, partnerColor, photoEdge, photoReach,
+  photoScale,
+  styleBackground, styleInk, toHex, toHsv, toRgb, weightOf,
 } from "@/lib/appicon";
 import { downloadIconPack, packContents } from "@/lib/iconpack";
 
-const choices = [
-  ["shopping-cart", "Cart", ShoppingCart], ["shopping-bag", "Bag", ShoppingBag], ["heart", "Heart", Heart], ["star", "Star", Star],
-  ["house", "Home", House], ["message-circle", "Chat", MessageCircle], ["calendar", "Calendar", Calendar], ["camera", "Camera", Camera],
-  ["music", "Music", Music], ["book-open", "Book", BookOpen], ["map-pin", "Location", MapPin], ["zap", "Bolt", Zap],
-  ["user", "Profile", User], ["circle-check", "Check", CircleCheck], ["clock", "Clock", Clock], ["wallet", "Wallet", Wallet],
-  ["dumbbell", "Fitness", Dumbbell], ["utensils", "Food", Utensils], ["graduation-cap", "Learning", GraduationCap], ["truck", "Delivery", Truck],
-  ["globe", "Globe", Globe], ["bell", "Bell", Bell], ["scissors", "Salon", Scissors], ["play", "Play", Play],
-  ["rocket", "Rocket", Rocket], ["sparkles", "Sparkle", Sparkles], ["flame", "Flame", Flame], ["leaf", "Leaf", Leaf],
-  ["crown", "Crown", Crown], ["gift", "Gift", Gift], ["gamepad-2", "Games", Gamepad2], ["coffee", "Cafe", Coffee],
-  ["plane", "Travel", Plane], ["paw-print", "Pets", PawPrint],
-];
-const iconByName = Object.fromEntries(choices.map(([name, , Icon]) => [name, Icon]));
-
 const shapes = { round: "50%", squircle: "30%", ios: "22.5%" };
 const clamp = (value) => Math.min(1, Math.max(0, value));
-const swatchShine = "linear-gradient(145deg, rgba(255,255,255,0.3), rgba(255,255,255,0) 55%)";
 const swatchShadow = "inset 0 0 0 1px rgba(255,255,255,0.16), 0 2px 6px rgba(0,0,0,0.28)";
+const ring = (color) => `0 0 0 3px var(--surface), 0 0 0 5px ${color}`;
+const isPreset = (icon) => gradients.some(([a, b]) => a === icon.color && b === icon.color2);
 
 export function ProjectIcon({ icon, name, size = 48, shape = "ios" }) {
   const Icon = icon.type === "preset" ? iconByName[icon.name] : null;
   const isImage = icon.type === "image";
-  const style = isImage ? "flat" : (icon.style ?? "flat");
-  const art = artRatio(style);
-  const depth = style === "flat" ? "none" : `0 ${size * 0.02}px ${size * 0.05}px rgba(0, 0, 0, 0.25)`;
+  const look = lookOf(isImage ? { ...icon, style: "plain" } : icon);
+  const art = artRatio(look.style);
+  const flat = !look.gradient && look.style === "plain";
+  const depth = flat ? "none" : `0 ${size * 0.02}px ${size * 0.05}px rgba(0, 0, 0, 0.25)`;
+  const back = styleBackground(look);
+  // an uploaded picture sits on top of the background
+  const picture =
+    isImage && icon.url
+      ? {
+          backgroundImage: [`url(${icon.url})`, back.backgroundImage].filter(Boolean).join(", "),
+          backgroundSize: `${shape === "ios" ? "cover" : photoScale(icon.reach) * 150 + "%"}, cover`,
+        }
+      : null;
   return (
     <span
       className="inline-flex shrink-0 items-center justify-center overflow-hidden font-bold"
@@ -43,20 +39,20 @@ export function ProjectIcon({ icon, name, size = 48, shape = "ios" }) {
         width: size,
         height: size,
         borderRadius: shapes[shape],
-        backgroundColor: icon.color,
-        backgroundImage: isImage && icon.url ? `url(${icon.url})` : "none",
-        ...styleBackground(icon.color, style),
-        backgroundSize: isImage && shape !== "ios" ? `${photoScale(icon.solid) * 150}%` : "cover",
+        backgroundColor: look.colors[0],
+        backgroundSize: "cover",
         backgroundRepeat: "no-repeat",
         backgroundPosition: "center",
-        color: styleInk(icon.color, style),
+        ...back,
+        ...picture,
+        color: styleInk(look),
         fontSize: size * 0.5 * art,
         textShadow: depth,
       }}
       aria-hidden="true"
     >
       {isImage ? null : Icon ? (
-        <Icon size={size * 0.54 * art} strokeWidth={2} style={{ filter: style === "flat" ? "none" : `drop-shadow(${depth})` }} />
+        <Icon size={size * 0.56 * art} weight={weightOf(icon)} style={{ filter: flat ? "none" : `drop-shadow(${depth})` }} />
       ) : (
         (name.trim()[0] || "A").toUpperCase()
       )}
@@ -64,18 +60,69 @@ export function ProjectIcon({ icon, name, size = 48, shape = "ios" }) {
   );
 }
 
-function ColorPicker({ color, onChange }) {
+function Swatch({ label, active, background, ringColor, ink, onClick }) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      aria-label={label}
+      aria-pressed={active}
+      className={`flex h-10 w-10 cursor-pointer items-center justify-center rounded-full transition-transform duration-150 hover:scale-110 ${active ? "scale-110" : ""}`}
+      style={{ background, boxShadow: active ? ring(ringColor) : swatchShadow }}
+    >
+      {active && <Check size={18} strokeWidth={3} color={ink} aria-hidden="true" />}
+    </button>
+  );
+}
+
+// solid colour or a gradient of two colours, each swatch shows exactly what it gives
+// allowNone is for an uploaded picture, it can go without any colour behind it
+function ColorPicker({ icon, onChange, allowNone }) {
+  const gradient = icon.fill === "gradient";
+  const fill = allowNone && icon.fill === "none" ? "none" : gradient ? "gradient" : "solid";
+  const kinds = [...(allowNone ? [["none", "None"]] : []), ["solid", "Solid"], ["gradient", "Gradient"]];
+  const [stop, setStop] = useState("color");
+  const key = gradient ? stop : "color";
+  const color = icon[key] || icon.color;
   const [hsv, setHsv] = useState(() => toHsv(...toRgb(color)));
   const [open, setOpen] = useState(false);
   const [hexText, setHexText] = useState(color.toUpperCase());
   const box = useRef(null);
   const rgb = toRgb(color);
+  const custom = gradient ? !isPreset(icon) : !palette.includes(icon.color);
+
+  // keeps the wheel and the hex box on the colour being edited
+  function show(hex) {
+    setHsv(toHsv(...toRgb(hex)));
+    setHexText(hex.toUpperCase());
+  }
 
   function apply(hex, next, keepText) {
     const [h, s, v] = toHsv(...toRgb(hex));
     setHsv(next ?? [s > 0 && v > 0 ? h : hsv[0], s, v]);
     if (!keepText) setHexText(hex.toUpperCase());
-    onChange(hex);
+    onChange({ [key]: hex });
+  }
+
+  function pickFill(next) {
+    if (next === "none") return onChange({ fill: "none" });
+    if (next === "solid") {
+      onChange({ fill: "solid" });
+      return show(icon.color);
+    }
+    const color2 = icon.color2 || partnerColor(icon.color);
+    onChange({ fill: "gradient", color2 });
+    show(stop === "color2" ? color2 : icon.color);
+  }
+
+  function pickStop(next) {
+    setStop(next);
+    show(icon[next]);
+  }
+
+  function pickGradient(a, b) {
+    onChange({ color: a, color2: b });
+    show(stop === "color2" ? b : a);
   }
 
   function moveKnob(event) {
@@ -98,29 +145,62 @@ function ColorPicker({ color, onChange }) {
     apply(toHex(...next));
   }
 
+  const toggle = (
+    <div className="bg-surface-2 mb-3 inline-flex rounded-lg p-1" role="group" aria-label="Colour type">
+      {kinds.map(([value, label]) => (
+        <button
+          key={value}
+          type="button"
+          onClick={() => pickFill(value)}
+          aria-pressed={fill === value}
+          className={`cursor-pointer rounded-md px-4 py-1.5 text-[13px] font-semibold ${fill === value ? "bg-primary text-white" : "text-ink-2 hover:text-ink"}`}
+        >
+          {label}
+        </button>
+      ))}
+    </div>
+  );
+
+  if (fill === "none") {
+    return (
+      <div>
+        {toggle}
+        <p className="text-muted text-[13px]">
+          No colour is put behind the image. Where Android needs something around it, the colour from the edge of the image is used, or white
+          when the edge is clear.
+        </p>
+      </div>
+    );
+  }
+
   return (
     <div>
+      {toggle}
+
       <div className="grid grid-cols-6 justify-items-center gap-y-3.5 py-1">
-        {palette.map((item) => {
-          const active = color === item;
-          return (
-            <button
-              key={item}
-              type="button"
-              onClick={() => apply(item)}
-              aria-label={`Colour ${item}`}
-              aria-pressed={active}
-              className={`flex h-10 w-10 cursor-pointer items-center justify-center rounded-full transition-transform duration-150 hover:scale-110 ${active ? "scale-110" : ""}`}
-              style={{
-                backgroundColor: item,
-                backgroundImage: swatchShine,
-                boxShadow: active ? `0 0 0 3px var(--surface), 0 0 0 5px ${item}` : swatchShadow,
-              }}
-            >
-              {active && <Check size={18} strokeWidth={3} color={inkFor(item)} aria-hidden="true" />}
-            </button>
-          );
-        })}
+        {gradient
+          ? gradients.map(([a, b]) => (
+              <Swatch
+                key={a + b}
+                label={`Gradient ${a} to ${b}`}
+                active={icon.color === a && icon.color2 === b}
+                background={fillLine([a, b])}
+                ringColor={a}
+                ink={inkFor(mix(a, b))}
+                onClick={() => pickGradient(a, b)}
+              />
+            ))
+          : palette.map((item) => (
+              <Swatch
+                key={item}
+                label={`Colour ${item}`}
+                active={icon.color === item}
+                background={item}
+                ringColor={item}
+                ink={inkFor(item)}
+                onClick={() => apply(item)}
+              />
+            ))}
       </div>
 
       <div className="mt-4 flex flex-wrap items-center gap-2.5">
@@ -133,9 +213,24 @@ function ColorPicker({ color, onChange }) {
           className="h-10 w-10 cursor-pointer rounded-full transition-transform duration-150 hover:scale-110"
           style={{
             background: "conic-gradient(#f00, #ff0, #0f0, #0ff, #00f, #f0f, #f00)",
-            boxShadow: palette.includes(color) ? swatchShadow : `0 0 0 3px var(--surface), 0 0 0 5px ${color}`,
+            boxShadow: custom ? ring(color) : swatchShadow,
           }}
         />
+        {gradient &&
+          [["color", "Start"], ["color2", "End"]].map(([value, label]) => (
+            <button
+              key={value}
+              type="button"
+              onClick={() => pickStop(value)}
+              aria-pressed={stop === value}
+              className={`flex h-9 cursor-pointer items-center gap-2 rounded-lg border px-2.5 text-[13px] font-medium ${
+                stop === value ? "border-accent bg-surface-2 text-ink" : "border-line text-ink-2 hover:bg-surface-2"
+              }`}
+            >
+              <span className="h-4 w-4 rounded-full" style={{ background: icon[value], boxShadow: swatchShadow }} />
+              {label}
+            </button>
+          ))}
         <input
           type="text"
           value={hexText}
@@ -160,6 +255,7 @@ function ColorPicker({ color, onChange }) {
           </label>
         ))}
       </div>
+      {gradient && <p className="text-muted mt-2 text-[13px]">Pick Start or End, then change that colour.</p>}
 
       {open && (
         <div className="mt-3">
@@ -220,13 +316,13 @@ export function DownloadPack({ name, icon, pkg }) {
     }
   }
 
-  const rows = packContents(icon.type === "image");
+  const rows = packContents();
 
   return (
     <div className="w-full text-left">
       <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
       <span ref={holder} hidden>
-        {Icon && <Icon />}
+        {Icon && <Icon weight={weightOf(icon)} />}
       </span>
       <button type="button" onClick={download} disabled={status.state === "working"} className="btn btn-outline disabled:opacity-60">
         <Download size={16} aria-hidden="true" />
@@ -266,9 +362,95 @@ export function DownloadPack({ name, icon, pkg }) {
   );
 }
 
+const chip = "cursor-pointer rounded-full border px-3 py-1 text-[12.5px] font-medium whitespace-nowrap";
+const tile = "flex h-12 cursor-pointer items-center justify-center rounded-xl border transition-transform duration-150 hover:scale-105";
+
+function IconGrid({ name, icon, setIcon }) {
+  const [group, setGroup] = useState("All");
+  const letter = (name.trim()[0] || "A").toUpperCase();
+  const weight = weightOf(icon);
+  const list = group === "All" ? choices : iconGroups.find(([label]) => label === group)[1];
+  // the picked tile is shown in the colour of the icon
+  const look = lookOf({ ...icon, style: "plain" });
+  const picked = { ...styleBackground(look), backgroundColor: look.colors[0], color: styleInk(look), borderColor: "transparent" };
+  // the other tiles carry a light tint of the same colour
+  const tint = {
+    backgroundColor: `color-mix(in srgb, ${look.colors[0]} 14%, transparent)`,
+    color: `color-mix(in srgb, ${look.colors[0]} 60%, currentColor)`,
+    borderColor: "transparent",
+  };
+
+  return (
+    <div>
+      <div className="mb-2.5 flex flex-wrap items-center justify-between gap-2">
+        <p className="eyebrow">Icon</p>
+        <div className="bg-surface-2 inline-flex rounded-lg p-1" role="group" aria-label="Icon look">
+          {iconWeights.map(([value, label]) => (
+            <button
+              key={value}
+              type="button"
+              onClick={() => setIcon({ ...icon, weight: value })}
+              aria-pressed={weight === value}
+              className={`cursor-pointer rounded-md px-3 py-1 text-[12.5px] font-semibold ${weight === value ? "bg-primary text-white" : "text-ink-2 hover:text-ink"}`}
+            >
+              {label}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <div className="mb-2.5 flex gap-1.5 overflow-x-auto pb-1">
+        {["All", ...iconGroups.map(([label]) => label)].map((label) => (
+          <button
+            key={label}
+            type="button"
+            onClick={() => setGroup(label)}
+            aria-pressed={group === label}
+            className={`${chip} ${group === label ? "border-accent bg-surface-2 text-ink" : "border-line text-ink-2 hover:bg-surface-2"}`}
+          >
+            {label}
+          </button>
+        ))}
+      </div>
+
+      <div className="grid max-h-[288px] grid-cols-5 gap-2 overflow-y-auto p-1 sm:grid-cols-7">
+        <button
+          type="button"
+          onClick={() => setIcon({ ...icon, type: "letter", name: "" })}
+          aria-pressed={icon.type === "letter"}
+          title="First letter"
+          className={`${tile} text-lg font-bold`}
+          style={icon.type === "letter" ? picked : tint}
+        >
+          {letter}
+        </button>
+        {list.map(([value, label, Icon]) => {
+          const active = icon.type === "preset" && icon.name === value;
+          return (
+            <button
+              key={value}
+              type="button"
+              onClick={() => setIcon({ ...icon, type: "preset", name: value })}
+              aria-pressed={active}
+              aria-label={label}
+              title={label}
+              className={tile}
+              style={active ? picked : tint}
+            >
+              <Icon size={26} weight={weight} aria-hidden="true" />
+            </button>
+          );
+        })}
+      </div>
+      <p className="text-muted mt-2 text-[13px]">
+        {choices.length} icons. If you do not pick one, the first letter of the app name is used.
+      </p>
+    </div>
+  );
+}
+
 export function IconOptions({ name, icon, setIcon, pkg, setPkg }) {
   const [fileNote, setFileNote] = useState(null);
-  const letter = (name.trim()[0] || "A").toUpperCase();
 
   function pickFile(event) {
     const input = event.target;
@@ -286,11 +468,11 @@ export function IconOptions({ name, icon, setIcon, pkg, setPkg }) {
       const h = img.naturalHeight;
       if (Math.abs(w - h) > Math.max(w, h) * 0.01) return fail(`The image should be square. This one is ${w} x ${h}.`);
       if (w < 512) return fail(`The image is too small (${w} x ${h}). Minimum is 512 x 512.`);
-      setIcon({ ...icon, type: "image", url, solid: fillsCorners(img) });
+      setIcon({ ...icon, type: "image", url, reach: photoReach(img), edge: photoEdge(img), fill: "none" });
       setFileNote(
         w < 1024
           ? { tone: "text-gold", text: `Works, but ${w} x ${h} may look soft on big screens. 1024 x 1024 is best.` }
-          : { tone: "text-success", text: "Image added. Clear parts are filled with the background colour." }
+          : { tone: "text-success", text: "Image added with no colour behind it. Pick Solid or Gradient under Background if you want one." }
       );
     };
     img.onerror = () => fail("This file could not be opened as an image.");
@@ -304,9 +486,9 @@ export function IconOptions({ name, icon, setIcon, pkg, setPkg }) {
       {icon.type !== "image" && (
         <div>
           <p className="eyebrow mb-2">Style</p>
-          <div className="grid grid-cols-4 gap-2">
+          <div className="grid grid-cols-3 gap-2">
             {iconStyles.map(([value, label]) => {
-              const active = (icon.style ?? "flat") === value;
+              const active = lookOf(icon).style === value;
               return (
                 <button
                   key={value}
@@ -327,45 +509,11 @@ export function IconOptions({ name, icon, setIcon, pkg, setPkg }) {
       )}
 
       <div>
-        <p className="eyebrow mb-2">Colour</p>
-        <ColorPicker color={icon.color} onChange={(color) => setIcon({ ...icon, color })} />
+        <p className="eyebrow mb-2">{icon.type === "image" ? "Background" : "Colour"}</p>
+        <ColorPicker icon={icon} onChange={(patch) => setIcon({ ...icon, ...patch })} allowNone={icon.type === "image"} />
       </div>
 
-      <div>
-        <p className="eyebrow mb-2">Icon</p>
-        <div className="grid grid-cols-5 gap-2 sm:grid-cols-7">
-          <button
-            type="button"
-            onClick={() => setIcon({ ...icon, type: "letter", name: "" })}
-            aria-pressed={icon.type === "letter"}
-            title="First letter"
-            className={`flex h-11 cursor-pointer items-center justify-center rounded-lg border text-lg font-bold ${
-              icon.type === "letter" ? "border-accent bg-primary text-white" : "border-line text-ink-2 hover:bg-surface-2"
-            }`}
-          >
-            {letter}
-          </button>
-          {choices.map(([value, label, Icon]) => {
-            const active = icon.type === "preset" && icon.name === value;
-            return (
-              <button
-                key={value}
-                type="button"
-                onClick={() => setIcon({ ...icon, type: "preset", name: value })}
-                aria-pressed={active}
-                aria-label={label}
-                title={label}
-                className={`flex h-11 cursor-pointer items-center justify-center rounded-lg border ${
-                  active ? "border-accent bg-primary text-white" : "border-line text-ink-2 hover:bg-surface-2"
-                }`}
-              >
-                <Icon size={20} aria-hidden="true" />
-              </button>
-            );
-          })}
-        </div>
-        <p className="text-muted mt-2 text-[13px]">If you do not pick one, the first letter of the app name is used.</p>
-      </div>
+      <IconGrid name={name} icon={icon} setIcon={setIcon} />
 
       <details className="border-line border-t pt-4">
         <summary className="text-ink cursor-pointer text-sm font-semibold">Advanced options</summary>
@@ -380,7 +528,9 @@ export function IconOptions({ name, icon, setIcon, pkg, setPkg }) {
                 <button
                   type="button"
                   onClick={() => {
-                    setIcon({ ...icon, type: icon.name ? "preset" : "letter", url: "" });
+                    // the colour comes back when the picture is taken off
+                    const fill = icon.fill === "none" ? (icon.color2 ? "gradient" : "solid") : icon.fill;
+                    setIcon({ ...icon, type: icon.name ? "preset" : "letter", url: "", fill });
                     setFileNote(null);
                   }}
                   className="text-accent cursor-pointer text-sm font-semibold hover:underline"
@@ -389,7 +539,10 @@ export function IconOptions({ name, icon, setIcon, pkg, setPkg }) {
                 </button>
               )}
             </div>
-            <p className="text-muted mt-1.5 text-[13px]">Square PNG or JPG. 1024 x 1024 is best, 512 x 512 is the minimum.</p>
+            <p className="text-muted mt-1.5 text-[13px]">
+              Square PNG or JPG. 1024 x 1024 is best, 512 x 512 is the minimum. The Android themed icon is made from the shape in the image, so a
+              simple logo on a plain background works best.
+            </p>
             {fileNote && <p className={`mt-1.5 text-[13px] ${fileNote.tone}`}>{fileNote.text}</p>}
           </div>
           <div>
