@@ -30,12 +30,12 @@ export function IconMaker() {
   );
 
   return (
-    <div className="mt-6 grid grid-cols-1 gap-5 lg:grid-cols-[minmax(0,1fr)_340px] lg:items-start">
-      <div className="card min-w-0 p-4 sm:p-5">
+    <div className="mt-6 grid grid-cols-1 gap-6 xl:grid-cols-[minmax(0,1fr)_340px] xl:items-start">
+      <div className="card min-w-0 p-5 sm:p-6">
         <IconOptions wide head={nameField} name={appName} icon={icon} setIcon={setIcon} pkg={pkg} setPkg={setTypedPkg} />
       </div>
 
-      <div className="card order-first min-w-0 p-4 sm:p-5 lg:sticky lg:top-24 lg:order-last">
+      <div className="card order-first min-w-0 p-5 sm:p-6 xl:sticky xl:top-24 xl:order-last">
         <IconPreview name={appName} icon={icon} pkg={pkg} />
       </div>
     </div>

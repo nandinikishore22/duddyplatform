@@ -14,7 +14,9 @@ const shapes = { round: "50%", squircle: "30%", ios: "22.5%" };
 const clamp = (value) => Math.min(1, Math.max(0, value));
 const swatchShadow = "inset 0 0 0 1px rgba(255,255,255,0.16), 0 2px 6px rgba(0,0,0,0.28)";
 const ring = (color) => `0 0 0 3px var(--surface), 0 0 0 5px ${color}`;
-const dot = "h-8 w-8 cursor-pointer rounded-full transition-transform duration-150 sm:h-9 sm:w-9";
+// the size follows the room the colour column has at each width
+const dot =
+  "h-8 w-8 cursor-pointer rounded-full transition-transform duration-150 min-[360px]:h-9 min-[360px]:w-9 min-[420px]:h-10 min-[420px]:w-10 sm:h-11 sm:w-11 md:h-10 md:w-10 lg:h-11 lg:w-11 xl:h-[42px] xl:w-[42px]";
 const isPreset = (icon) => gradients.some(([a, b]) => a === icon.color && b === icon.color2);
 
 export function ProjectIcon({ icon, name, size = 48, shape = "ios" }) {
@@ -71,7 +73,7 @@ function Swatch({ label, active, background, ringColor, ink, onClick }) {
       className={`${dot} flex items-center justify-center hover:scale-110 ${active ? "scale-110" : ""}`}
       style={{ background, boxShadow: active ? ring(ringColor) : swatchShadow }}
     >
-      {active && <Check size={16} strokeWidth={3} color={ink} aria-hidden="true" />}
+      {active && <Check size={18} strokeWidth={3} color={ink} aria-hidden="true" />}
     </button>
   );
 }
@@ -147,7 +149,7 @@ function ColorPicker({ title, icon, onChange, allowNone }) {
   }
 
   const head = (
-    <div className="mb-2.5 flex flex-wrap items-center justify-between gap-2">
+    <div className="mb-3.5 flex flex-wrap items-center justify-between gap-2">
       <p className="eyebrow">{title}</p>
       <div className="bg-surface-2 inline-flex rounded-lg p-1" role="group" aria-label="Colour type">
         {kinds.map(([value, label]) => (
@@ -181,7 +183,7 @@ function ColorPicker({ title, icon, onChange, allowNone }) {
     <div>
       {head}
 
-      <div className="grid grid-cols-7 justify-items-center gap-y-2.5 py-1">
+      <div className="grid grid-cols-7 justify-items-center gap-y-3.5 py-1">
         {gradient
           ? gradients.map(([a, b]) => (
               <Swatch
@@ -365,13 +367,14 @@ export function DownloadPack({ name, icon, pkg }) {
   );
 }
 
-const chip = "cursor-pointer rounded-full border px-2.5 py-0.5 text-[12px] font-medium whitespace-nowrap";
-const tile = "flex h-12 cursor-pointer items-center justify-center rounded-xl border transition-transform duration-150 hover:scale-105";
+const chip = "cursor-pointer rounded-full border px-3 py-1 text-[12.5px] font-medium whitespace-nowrap";
+const tile = "flex cursor-pointer items-center justify-center rounded-xl border transition-transform duration-150 hover:scale-105";
 
 function IconGrid({ name, icon, setIcon, wide }) {
   const [group, setGroup] = useState("All");
   const letter = (name.trim()[0] || "A").toUpperCase();
   const weight = weightOf(icon);
+  const tall = wide ? "h-12 lg:h-14" : "h-12";
   const list = group === "All" ? choices : iconGroups.find(([label]) => label === group)[1];
   // the picked tile is shown in the colour of the icon
   const look = lookOf({ ...icon, style: "plain" });
@@ -385,7 +388,7 @@ function IconGrid({ name, icon, setIcon, wide }) {
 
   return (
     <div>
-      <div className="mb-2.5 flex flex-wrap items-center justify-between gap-2">
+      <div className="mb-3.5 flex flex-wrap items-center justify-between gap-2">
         <p className="eyebrow">Icon</p>
         <div className="bg-surface-2 inline-flex rounded-lg p-1" role="group" aria-label="Icon look">
           {iconWeights.map(([value, label]) => (
@@ -402,7 +405,7 @@ function IconGrid({ name, icon, setIcon, wide }) {
         </div>
       </div>
 
-      <div className="mb-2.5 flex flex-wrap gap-1.5">
+      <div className="mb-3.5 flex flex-wrap gap-2">
         {["All", ...iconGroups.map(([label]) => label)].map((label) => (
           <button
             key={label}
@@ -417,14 +420,14 @@ function IconGrid({ name, icon, setIcon, wide }) {
       </div>
 
       <div
-        className={`grid max-h-[244px] grid-cols-5 gap-2 overflow-y-auto p-1 sm:grid-cols-7 ${wide ? "md:grid-cols-5 xl:grid-cols-6" : ""}`}
+        className={`grid max-h-[244px] grid-cols-5 gap-2 overflow-y-auto p-1 sm:grid-cols-7 ${wide ? "md:grid-cols-5 lg:max-h-[262px] lg:grid-cols-6 lg:gap-2.5 xl:grid-cols-5" : ""}`}
       >
         <button
           type="button"
           onClick={() => setIcon({ ...icon, type: "letter", name: "" })}
           aria-pressed={icon.type === "letter"}
           title="First letter"
-          className={`${tile} text-lg font-bold`}
+          className={`${tile} ${tall} text-lg font-bold`}
           style={icon.type === "letter" ? picked : tint}
         >
           {letter}
@@ -439,17 +442,14 @@ function IconGrid({ name, icon, setIcon, wide }) {
               aria-pressed={active}
               aria-label={label}
               title={label}
-              className={tile}
+              className={`${tile} ${tall}`}
               style={active ? picked : tint}
             >
-              <Icon size={26} weight={weight} aria-hidden="true" />
+              <Icon size={28} weight={weight} aria-hidden="true" className={wide ? "lg:h-8 lg:w-8" : ""} />
             </button>
           );
         })}
       </div>
-      <p className="text-muted mt-2 text-[13px]">
-        {choices.length} icons, or the first letter of the app name.
-      </p>
     </div>
   );
 }
@@ -489,7 +489,7 @@ export function IconOptions({ name, icon, setIcon, pkg, setPkg, wide, head }) {
   const pkgOk = isPackageName(pkg);
 
   return (
-    <div className="flex flex-col gap-5">
+    <div className="flex flex-col gap-6 md:gap-7">
       <div className={head ? "grid grid-cols-1 gap-4 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-end" : ""}>
         {head}
         <button
@@ -556,12 +556,12 @@ export function IconOptions({ name, icon, setIcon, pkg, setPkg, wide, head }) {
         </div>
       </div>
 
-      <div className={wide ? "grid gap-5 md:grid-cols-2 md:gap-6" : "flex flex-col gap-5"}>
-        <div className="flex min-w-0 flex-col gap-5">
+      <div className={wide ? "grid gap-6 md:grid-cols-2 md:gap-7" : "flex flex-col gap-6"}>
+        <div className="flex min-w-0 flex-col gap-6 md:gap-7">
           {icon.type !== "image" && (
             <div>
-              <p className="eyebrow mb-2">Style</p>
-              <div className="grid grid-cols-3 gap-2">
+              <p className="eyebrow mb-3">Style</p>
+              <div className="grid grid-cols-3 gap-2.5">
                 {iconStyles.map(([value, label]) => {
                   const active = lookOf(icon).style === value;
                   return (
@@ -571,10 +571,17 @@ export function IconOptions({ name, icon, setIcon, pkg, setPkg, wide, head }) {
                       onClick={() => setIcon({ ...icon, style: value })}
                       aria-pressed={active}
                       className={`text-ink-2 flex cursor-pointer items-center justify-center gap-1.5 rounded-xl border px-1.5 py-2 text-[12px] font-medium ${
-                        active ? "border-accent bg-surface-2 text-ink" : "border-line hover:bg-surface-2"
-                      }`}
+                        wide ? "md:flex-col md:gap-2 md:py-3 md:text-[13px]" : ""
+                      } ${active ? "border-accent bg-surface-2 text-ink" : "border-line hover:bg-surface-2"}`}
                     >
-                      <ProjectIcon icon={{ ...icon, style: value }} name={name} size={26} />
+                      <span className={wide ? "flex md:hidden" : "flex"}>
+                        <ProjectIcon icon={{ ...icon, style: value }} name={name} size={26} />
+                      </span>
+                      {wide && (
+                        <span className="hidden md:flex">
+                          <ProjectIcon icon={{ ...icon, style: value }} name={name} size={40} />
+                        </span>
+                      )}
                       {label}
                     </button>
                   );
@@ -591,7 +598,9 @@ export function IconOptions({ name, icon, setIcon, pkg, setPkg, wide, head }) {
           />
         </div>
 
-        <IconGrid name={name} icon={icon} setIcon={setIcon} wide={wide} />
+        <div className={wide ? "md:border-line min-w-0 md:border-l md:pl-7" : "min-w-0"}>
+          <IconGrid name={name} icon={icon} setIcon={setIcon} wide={wide} />
+        </div>
       </div>
     </div>
   );
