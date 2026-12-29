@@ -15,6 +15,7 @@ const columns = [
     links: [
       { href: "/publish", label: "Publish your app" },
       { href: "/icon-maker", label: "Icon maker" },
+      { href: "/screenshot-maker", label: "Screenshot maker" },
       { href: "/publish#premium", label: "Premium placement" },
       { href: "https://docs.duddy.io/", label: "Duddy docs", external: true },
     ],

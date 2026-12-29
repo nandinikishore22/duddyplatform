@@ -1,10 +1,10 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { ExternalLink, LogOut, Moon, Search, Sun } from "lucide-react";
+import { ChevronDown, ExternalLink, LogOut, Moon, Search, Shapes, Smartphone, Sun } from "lucide-react";
 import { loginHref, useAuth } from "./AuthProvider";
 import { initials } from "@/lib/format";
 
@@ -12,7 +12,12 @@ const nav = [
   { href: "/apps", label: "Apps" },
   { href: "/developers", label: "Developers" },
   { href: "/publish", label: "Publish your app" },
-  { href: "/icon-maker", label: "Icon maker" },
+];
+
+// these open from the Tools menu
+const tools = [
+  { href: "/icon-maker", label: "Icon maker", text: "App icons in every size you need", icon: Shapes },
+  { href: "/screenshot-maker", label: "Screenshot maker", text: "Store screenshots with a phone and a title", icon: Smartphone },
 ];
 
 export function Logo() {
@@ -121,7 +126,52 @@ function UserMenu() {
   );
 }
 
+function ToolsButton({ open, onToggle, className }) {
+  return (
+    <button type="button" data-tools onClick={onToggle} aria-expanded={open} aria-haspopup="menu" className={`${className} flex cursor-pointer items-center gap-1`}>
+      Tools
+      <ChevronDown size={15} className={open ? "rotate-180 transition-transform" : "transition-transform"} aria-hidden="true" />
+    </button>
+  );
+}
+
+function ToolLinks({ onPick }) {
+  return tools.map((tool) => {
+    const Icon = tool.icon;
+    return (
+      <Link key={tool.href} role="menuitem" href={tool.href} onClick={onPick} className="hover:bg-surface-2 flex items-center gap-3 rounded-lg px-3 py-2.5">
+        <span className="bg-accent-soft text-accent flex h-9 w-9 shrink-0 items-center justify-center rounded-lg">
+          <Icon size={17} aria-hidden="true" />
+        </span>
+        <span className="min-w-0">
+          <span className="text-ink block text-sm font-semibold">{tool.label}</span>
+          <span className="text-muted block text-[12.5px]">{tool.text}</span>
+        </span>
+      </Link>
+    );
+  });
+}
+
 export function SiteHeader() {
+  const [open, setOpen] = useState(false);
+
+  // close the tools menu on a click anywhere else or on escape
+  useEffect(() => {
+    if (!open) return;
+    const away = (event) => {
+      if (!event.target.closest("[data-tools]")) setOpen(false);
+    };
+    const escape = (event) => {
+      if (event.key === "Escape") setOpen(false);
+    };
+    document.addEventListener("pointerdown", away);
+    document.addEventListener("keydown", escape);
+    return () => {
+      document.removeEventListener("pointerdown", away);
+      document.removeEventListener("keydown", escape);
+    };
+  }, [open]);
+
   return (
     <header className="border-line bg-bg/90 sticky top-0 z-30 border-b backdrop-blur">
       <div className="container-page flex h-16 items-center gap-4">
@@ -132,6 +182,14 @@ export function SiteHeader() {
               {item.label}
             </Link>
           ))}
+          <div className="relative">
+            <ToolsButton open={open} onToggle={() => setOpen(!open)} className="text-ink-2 hover:bg-surface-2 hover:text-ink rounded-lg px-3 py-2 text-sm font-medium whitespace-nowrap" />
+            {open && (
+              <div data-tools role="menu" className="card shadow-card absolute left-0 z-50 mt-2 w-80 p-2">
+                <ToolLinks onPick={() => setOpen(false)} />
+              </div>
+            )}
+          </div>
         </nav>
         <form action="/apps" role="search" className="relative ml-auto hidden w-full max-w-xs md:block">
           <Search size={16} className="text-muted pointer-events-none absolute top-1/2 left-3 -translate-y-1/2" aria-hidden="true" />
@@ -148,7 +206,13 @@ export function SiteHeader() {
             {item.label}
           </Link>
         ))}
+        <ToolsButton open={open} onToggle={() => setOpen(!open)} className="text-ink-2 hover:bg-surface-2 rounded-lg px-3 py-1.5 text-sm font-medium whitespace-nowrap" />
       </nav>
+      {open && (
+        <div data-tools role="menu" className="card shadow-card absolute top-full right-4 left-4 z-50 p-2 sm:right-auto sm:left-6 sm:w-80 lg:hidden">
+          <ToolLinks onPick={() => setOpen(false)} />
+        </div>
+      )}
     </header>
   );
 }
