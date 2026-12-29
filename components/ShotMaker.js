@@ -8,7 +8,7 @@ const most = 10;
 const quick = "text-accent flex cursor-pointer items-center gap-2 text-sm font-semibold whitespace-nowrap hover:underline disabled:cursor-default disabled:opacity-40";
 const hold = (value, low, high) => Math.min(high, Math.max(low, value));
 const tool =
-  "text-ink-2 hover:bg-surface-2 hover:text-ink flex h-8 w-8 cursor-pointer items-center justify-center rounded-lg transition-colors disabled:cursor-default disabled:opacity-30 sm:h-9 sm:w-9";
+  "text-ink-2 hover:bg-surface-2 hover:text-ink flex h-8 w-8 cursor-pointer items-center justify-center rounded-lg transition-colors disabled:cursor-default disabled:opacity-30 @min-[340px]:h-9 @min-[340px]:w-9";
 const name = "text-ink mb-2.5 block text-sm font-medium";
 const heading = "text-ink text-base font-semibold";
 const picked = "ring-accent ring-offset-surface ring-2 ring-offset-2";
@@ -107,21 +107,21 @@ function Stage({ slide, look, mates = [], onMove }) {
         event.currentTarget.style.cursor = "";
       }}
       aria-label="Preview of the screenshot. Drag the title or the line under it to move them."
-      className="mx-auto block h-auto max-h-[min(480px,calc(100vh_-_210px))] w-auto max-w-full touch-none rounded-2xl shadow-[0_18px_36px_-22px_rgba(0,0,0,0.6)]"
+      className="mx-auto block h-auto max-h-[max(260px,min(480px,calc(100vh_-_var(--head)_-_145px)))] w-auto max-w-full touch-none rounded-2xl shadow-[0_18px_36px_-22px_rgba(0,0,0,0.6)]"
     />
   );
 }
 
-function Pick({ label, options, value, onChange }) {
+function Pick({ label, options, value, onChange, wide }) {
   return (
-    <div className="bg-surface-2 inline-flex flex-wrap rounded-xl p-1" role="group" aria-label={label}>
+    <div className={`bg-surface-2 rounded-xl p-1 ${wide ? "grid w-full grid-cols-3 @min-[300px]:inline-flex @min-[300px]:w-auto" : "inline-flex flex-wrap"}`} role="group" aria-label={label}>
       {options.map(([id, text]) => (
         <button
           key={id}
           type="button"
           onClick={() => onChange(id)}
           aria-pressed={value === id}
-          className={`cursor-pointer rounded-lg px-3.5 py-2 text-[13px] leading-5 font-semibold whitespace-nowrap transition-colors ${value === id ? "bg-primary text-white" : "text-ink-2 hover:text-ink"}`}
+          className={`cursor-pointer rounded-lg py-2 text-[13px] leading-5 font-semibold transition-colors ${wide ? "px-1.5 @min-[300px]:px-3.5 @min-[300px]:whitespace-nowrap" : "px-3.5 whitespace-nowrap"} ${value === id ? "bg-primary text-white" : "text-ink-2 hover:text-ink"}`}
         >
           {text}
         </button>
@@ -162,6 +162,40 @@ export function ShotMaker() {
   const dragged = useRef(null);
   const input = useRef(null);
   const slot = useRef(-1);
+  const [head, setHead] = useState(65);
+  const [mini, setMini] = useState(false);
+  const root = useRef(null);
+  const stageBox = useRef(null);
+
+  // the site header can be one row or two, so its height is measured
+  useEffect(() => {
+    const header = document.querySelector("header");
+    if (!header) return;
+    const watch = new ResizeObserver(() => setHead(Math.round(header.getBoundingClientRect().height)));
+    watch.observe(header);
+    return () => watch.disconnect();
+  }, []);
+
+  // a small preview floats in the corner once the big one is scrolled away
+  useEffect(() => {
+    let frame = 0;
+    const check = () => {
+      frame = 0;
+      const box = stageBox.current.getBoundingClientRect();
+      const all = root.current.getBoundingClientRect();
+      setMini(box.bottom < head + 150 && all.bottom > window.innerHeight * 0.6);
+    };
+    const later = () => {
+      frame ||= requestAnimationFrame(check);
+    };
+    window.addEventListener("scroll", later, { passive: true });
+    window.addEventListener("resize", later);
+    return () => {
+      window.removeEventListener("scroll", later);
+      window.removeEventListener("resize", later);
+      cancelAnimationFrame(frame);
+    };
+  }, [head]);
 
   const current = slides.find((slide) => slide.id === pickedId) ?? slides[0];
   const index = slides.indexOf(current);
@@ -239,9 +273,9 @@ export function ShotMaker() {
   }
 
   return (
-    <div className="mt-7 grid grid-cols-1 gap-6 xl:grid-cols-[384px_minmax(0,1fr)] xl:grid-rows-[auto_1fr]">
+    <div ref={root} style={{ "--head": `${head}px` }} className="mt-7 grid grid-cols-1 gap-5 md:grid-cols-[300px_minmax(0,1fr)] md:grid-rows-[auto_1fr] lg:grid-cols-[352px_minmax(0,1fr)] lg:gap-6 xl:grid-cols-[384px_minmax(0,1fr)]">
       <section
-        className="card min-w-0 p-5 sm:p-6 xl:col-start-2 xl:row-start-1"
+        className="card @container min-w-0 p-5 sm:p-6 md:col-start-2 md:row-start-1"
         onDragOver={(event) => event.preventDefault()}
         onDrop={(event) => {
           event.preventDefault();
@@ -249,21 +283,21 @@ export function ShotMaker() {
         }}
       >
         <div className="mb-5 flex flex-wrap items-center justify-between gap-4">
-          <div>
+          <div className="min-w-0">
             <h2 className={heading}>Your mockups</h2>
             <p aria-live="polite" className={`mt-0.5 text-[13px] ${status.state === "error" ? "text-danger" : "text-muted"}`}>
               {status.text ?? (ready.length ? `${ready.length} of ${slides.length} ready` : "Add your app screens to start")}
             </p>
           </div>
-          <div className="flex flex-wrap items-center gap-3">
+          <div className="flex w-full flex-wrap items-center gap-3 @2xl:w-auto">
             <Pick label="Screenshot size" options={sizes.map(([id, text]) => [id, text])} value={look.size} onChange={(size) => paint({ size })} />
-            <button type="button" onClick={() => browse(-1)} className="btn btn-outline h-11">
+            <button type="button" onClick={() => browse(-1)} className="btn btn-outline h-11 flex-1 @lg:flex-none">
               <Upload size={16} aria-hidden="true" />
               <span>
-                Upload<span className="hidden sm:inline"> screens</span>
+                Upload<span className="hidden @min-[340px]:inline"> screens</span>
               </span>
             </button>
-            <button type="button" onClick={() => download(true)} disabled={!ready.length || status.state === "working"} className="btn btn-primary h-11 px-5">
+            <button type="button" onClick={() => download(true)} disabled={!ready.length || status.state === "working"} className="btn btn-primary h-11 flex-1 basis-full px-5 @lg:flex-none @lg:basis-auto">
               <Download size={16} aria-hidden="true" />
               {status.state === "working" ? "Making them" : "Download all"}
             </button>
@@ -357,7 +391,10 @@ export function ShotMaker() {
         </p>
       </section>
 
-      <section className="card min-w-0 self-start p-5 xl:sticky xl:top-[76px] xl:col-start-1 xl:row-span-2 xl:row-start-1">
+      <section
+        ref={stageBox}
+        className="card @container min-w-0 self-start p-5 md:top-[calc(var(--head)_+_11px)] md:col-start-1 md:row-span-2 md:row-start-1 md:[@media(min-height:560px)]:sticky"
+      >
         <div className="mb-3 flex flex-wrap items-center justify-between gap-x-2 gap-y-1">
           <h2 className="text-ink text-[15px] font-semibold whitespace-nowrap">
             Mockup {index + 1} of {slides.length}
@@ -424,7 +461,7 @@ export function ShotMaker() {
         </div>
       </section>
 
-      <section className="card flex min-w-0 flex-col p-5 sm:p-6 xl:col-start-2 xl:row-start-2 xl:min-h-[calc(min(480px,100vh_-_210px)_+_122px)]">
+      <section className="card @container flex min-w-0 flex-col p-5 sm:p-6 md:col-start-2 md:row-start-2 md:min-h-[calc(min(480px,100vh_-_var(--head)_-_145px)_+_122px)]">
         <div className="bg-surface-2 mb-6 inline-flex self-start rounded-xl p-1" role="tablist" aria-label="What to change">
           {tabs.map(([id, text]) => (
             <button
@@ -442,7 +479,7 @@ export function ShotMaker() {
 
         {tab === "text" && (
           <div className="flex flex-col gap-7">
-            <div className="grid gap-6 md:grid-cols-2">
+            <div className="grid gap-6 @2xl:grid-cols-2">
               <div>
                 <label htmlFor="shot-title" className={name}>
                   Title
@@ -456,7 +493,7 @@ export function ShotMaker() {
                 <input id="shot-sub" type="text" value={current.sub} maxLength={110} onChange={(event) => patch(current.id, { sub: event.target.value })} className="field h-11 text-[15px]" />
               </div>
             </div>
-            <div className="grid gap-6 md:grid-cols-2">
+            <div className="grid gap-6 @2xl:grid-cols-2">
               <div>
                 <label htmlFor="shot-kind" className={name}>
                   Ready text for
@@ -478,7 +515,7 @@ export function ShotMaker() {
               </div>
               <div>
                 <p className={name}>Text look</p>
-                <Pick label="Text look" options={looks} value={look.type} onChange={(type) => paint({ type })} />
+                <Pick wide label="Text look" options={looks} value={look.type} onChange={(type) => paint({ type })} />
               </div>
             </div>
             <div>
@@ -503,14 +540,14 @@ export function ShotMaker() {
 
         {tab === "style" && (
           <div>
-            <div className="grid grid-cols-3 gap-3.5 min-[480px]:grid-cols-4 md:grid-cols-6">
+            <div className="grid grid-cols-3 gap-1.5 @min-[270px]:gap-2 @md:grid-cols-4 @md:gap-3.5 @2xl:grid-cols-6">
               {styles.map(([id, text]) => (
                 <button
                   key={id}
                   type="button"
                   onClick={() => patch(current.id, { style: id })}
                   aria-pressed={current.style === id}
-                  className={`cursor-pointer rounded-xl border p-1.5 text-[13px] font-medium transition-colors ${
+                  className={`cursor-pointer rounded-xl border p-0.5 text-[11px] font-medium tracking-tight transition-colors @min-[270px]:p-1 @min-[330px]:text-xs @md:p-1.5 @md:text-[13px] @md:tracking-normal ${
                     current.style === id ? "border-accent bg-surface-2 text-ink" : "border-line text-ink-2 hover:bg-surface-2"
                   }`}
                 >
@@ -571,7 +608,7 @@ export function ShotMaker() {
               <Colour label={look.fill === "solid" ? "Own colour" : "Start"} value={look.c1} onChange={(c1) => paint({ c1 })} />
               {look.fill !== "solid" && <Colour label="End" value={look.c2} onChange={(c2) => paint({ c2 })} />}
             </div>
-            <div className="border-line mt-6 grid gap-6 border-t pt-6 md:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
+            <div className="border-line mt-6 grid gap-6 border-t pt-6 @2xl:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
               <div>
                 <p className={name}>Text colour</p>
                 <div className="flex flex-wrap items-center gap-2.5 p-1">
@@ -623,6 +660,18 @@ export function ShotMaker() {
           </div>
         </div>
       </section>
+
+      {mini && !full && (
+        <button
+          type="button"
+          onClick={() => stageBox.current.scrollIntoView({ behavior: "smooth", block: "center" })}
+          aria-label="Back to the preview"
+          title="Back to the preview"
+          className="border-line bg-surface fixed right-3 bottom-3 z-40 w-[76px] cursor-pointer rounded-xl border p-1 shadow-xl"
+        >
+          <Shot slide={current} look={look} mates={mates} width={152} className="block h-auto w-full rounded-lg" />
+        </button>
+      )}
 
       {full && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4" onClick={() => setFull(false)}>
