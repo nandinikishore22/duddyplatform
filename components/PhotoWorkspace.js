@@ -140,6 +140,10 @@ function CropBox({ wide, photo, edit, onEdit, onRemove, background }) {
     else ctx.drawImage(drawEdited(photo, edit, SIZE), 0, 0);
   }, [photo, edit, framing]);
 
+  useEffect(() => {
+    frame.current.style.cursor = framing ? "crosshair" : "";
+  }, [framing]);
+
   // where the pointer is, in pixels of the turned picture
   function spot(event) {
     const rect = event.currentTarget.getBoundingClientRect();
@@ -147,22 +151,35 @@ function CropBox({ wide, photo, edit, onEdit, onRemove, background }) {
     return [(((event.clientX - rect.left) * SIZE) / rect.width - v.left) / v.k, (((event.clientY - rect.top) * SIZE) / rect.height - v.top) / v.k, v];
   }
 
-  function down(event) {
-    if (!framing) return;
-    event.currentTarget.setPointerCapture(event.pointerId);
-    const [px, py, v] = spot(event);
+  // what is under the pointer: a corner of the frame, the inside of it, or nothing
+  function under(px, py, v) {
     const box = cropOf(photo, edit);
     const reach = 46 / v.k;
     const at = { nw: [box.x, box.y], ne: [box.x + box.w, box.y], sw: [box.x, box.y + box.h], se: [box.x + box.w, box.y + box.h] };
     const corner = corners.find((name) => Math.abs(px - at[name][0]) < reach && Math.abs(py - at[name][1]) < reach);
-    const inside = px > box.x && px < box.x + box.w && py > box.y && py < box.y + box.h;
-    grab.current = corner || inside ? { kind: corner ?? "move", px, py, box } : null;
+    if (corner) return corner;
+    return px > box.x && px < box.x + box.w && py > box.y && py < box.y + box.h ? "move" : null;
+  }
+
+  function down(event) {
+    if (!framing) return;
+    event.currentTarget.setPointerCapture(event.pointerId);
+    const [px, py, v] = spot(event);
+    const kind = under(px, py, v);
+    grab.current = kind ? { kind, px, py, box: cropOf(photo, edit) } : null;
+    if (kind === "move") event.currentTarget.style.cursor = "grabbing";
   }
 
   function move(event) {
+    if (!framing) return;
     const g = grab.current;
-    if (!framing || !g || !event.buttons) return;
     const [px, py, v] = spot(event);
+    if (!g || !event.buttons) {
+      // crop cursor over the picture, slanted arrows on the corners, a hand inside the frame
+      const kind = under(px, py, v);
+      event.currentTarget.style.cursor = !kind ? "crosshair" : kind === "move" ? "grab" : kind === "nw" || kind === "se" ? "nwse-resize" : "nesw-resize";
+      return;
+    }
     const { box } = g;
     if (g.kind === "move") {
       onEdit(withCrop(photo, edit, { ...box, x: hold(box.x + px - g.px, 0, v.w - box.w), y: hold(box.y + py - g.py, 0, v.h - box.h) }));
@@ -221,11 +238,12 @@ function CropBox({ wide, photo, edit, onEdit, onRemove, background }) {
           height={SIZE}
           onPointerDown={down}
           onPointerMove={move}
-          onPointerUp={() => {
+          onPointerUp={(event) => {
+            if (grab.current?.kind === "move") event.currentTarget.style.cursor = "grab";
             grab.current = null;
           }}
           aria-label={framing ? "Crop frame. Drag its corners to choose the part to keep." : "Your logo as it will look in the icon."}
-          className={`border-line mx-auto block aspect-square w-full max-w-[250px] touch-none rounded-2xl border ${framing ? "cursor-move" : ""}`}
+          className="border-line mx-auto block aspect-square w-full max-w-[250px] touch-none rounded-2xl border"
           style={{ background: checks }}
         />
 
