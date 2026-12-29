@@ -1,14 +1,15 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { Check, ChevronDown, Download, SlidersHorizontal } from "lucide-react";
+import { Check, ChevronDown, Download, SlidersHorizontal, X } from "lucide-react";
 import { choices, iconByName, iconGroups } from "./iconChoices";
+import { PhotoWorkspace } from "./PhotoWorkspace";
 import {
-  artRatio, fillLine, fromHsv, gradients, iconStyles, iconWeights, inkFor, isPackageName, lookOf, mix, palette, partnerColor, photoEdge, photoReach,
-  photoScale,
+  artRatio, fillLine, fromHsv, gradients, iconStyles, iconWeights, inkFor, lookOf, mix, palette, partnerColor, photoScale,
   styleBackground, styleInk, toHex, toHsv, toRgb, weightOf,
 } from "@/lib/appicon";
 import { downloadIconPack, packContents } from "@/lib/iconpack";
+import { drawEdited } from "@/lib/photoedit";
 
 const shapes = { round: "50%", squircle: "30%", ios: "22.5%" };
 const clamp = (value) => Math.min(1, Math.max(0, value));
@@ -300,7 +301,7 @@ function ColorPicker({ title, icon, onChange, allowNone }) {
   );
 }
 
-export function DownloadPack({ name, icon, pkg }) {
+export function DownloadPack({ name, icon }) {
   const holder = useRef(null);
   const [status, setStatus] = useState({ state: "idle" });
   const Icon = icon.type === "preset" ? iconByName[icon.name] : null;
@@ -310,10 +311,11 @@ export function DownloadPack({ name, icon, pkg }) {
     try {
       const count = await downloadIconPack({
         appName: name,
-        packageName: pkg,
         icon,
         glyph: holder.current?.querySelector("svg")?.innerHTML ?? "",
         imageUrl: icon.url,
+        // the cropped picture in full size
+        photo: icon.type === "image" && icon.photo ? drawEdited(icon.photo.img, icon.photo.edit, 1024) : null,
       });
       setStatus({ state: "done", count });
     } catch {
@@ -455,38 +457,40 @@ function IconGrid({ name, icon, setIcon, wide }) {
 }
 
 // wide puts the colour and the icon list side by side, head is shown beside the advanced button
-export function IconOptions({ name, icon, setIcon, pkg, setPkg, wide, head }) {
-  const [fileNote, setFileNote] = useState(null);
+// advanced options is the own image part. while it is open the picture is the icon, closing it goes back to colour and icon
+export function IconOptions({ name, icon, setIcon, wide, head }) {
   const [open, setOpen] = useState(false);
+  const inPhoto = useRef(false);
 
-  function pickFile(event) {
-    const input = event.target;
-    const file = input.files[0];
-    if (!file) return;
-    const fail = (text) => {
-      setFileNote({ tone: "text-danger", text });
-      input.value = "";
-    };
-    if (!/^image\/(png|jpeg)$/.test(file.type)) return fail("Only PNG or JPG images work.");
-    const url = URL.createObjectURL(file);
-    const img = new Image();
-    img.onload = () => {
-      const w = img.naturalWidth;
-      const h = img.naturalHeight;
-      if (Math.abs(w - h) > Math.max(w, h) * 0.01) return fail(`The image should be square. This one is ${w} x ${h}.`);
-      if (w < 512) return fail(`The image is too small (${w} x ${h}). Minimum is 512 x 512.`);
-      setIcon({ ...icon, type: "image", url, reach: photoReach(img), edge: photoEdge(img), fill: "none" });
-      setFileNote(
-        w < 1024
-          ? { tone: "text-gold", text: `Works, but ${w} x ${h} may look soft on big screens. 1024 x 1024 is best.` }
-          : { tone: "text-success", text: "Image added with no colour behind it. Pick Solid or Gradient under Background if you want one." }
-      );
-    };
-    img.onerror = () => fail("This file could not be opened as an image.");
-    img.src = url;
+  function toggle() {
+    const next = !open;
+    setOpen(next);
+    inPhoto.current = next;
+    if (next && icon.url) setIcon({ ...icon, type: "image", baseFill: icon.fill, fill: icon.photoFill ?? "none" });
+    if (!next && icon.type === "image") {
+      setIcon({ ...icon, type: icon.name ? "preset" : "letter", photoFill: icon.fill, fill: icon.baseFill ?? "solid" });
+    }
   }
 
-  const pkgOk = isPackageName(pkg);
+  // the cropped picture comes in a little after each edit
+  function gotImage(data) {
+    const live = inPhoto.current;
+    setIcon((now) => {
+      if (!live || now.type === "image") return { ...now, ...data };
+      return { ...now, ...data, type: "image", baseFill: now.fill, fill: now.photoFill ?? "none" };
+    });
+  }
+
+  function dropImage() {
+    setIcon((now) => ({
+      ...now,
+      type: now.name ? "preset" : "letter",
+      url: "",
+      photo: undefined,
+      photoFill: undefined,
+      fill: now.type === "image" ? (now.baseFill ?? "solid") : now.fill,
+    }));
+  }
 
   return (
     <div className="flex flex-col gap-6 md:gap-7">
@@ -494,7 +498,7 @@ export function IconOptions({ name, icon, setIcon, pkg, setPkg, wide, head }) {
         {head}
         <button
           type="button"
-          onClick={() => setOpen(!open)}
+          onClick={toggle}
           aria-expanded={open}
           aria-controls="icon-advanced"
           className={`flex h-[42px] w-full min-w-0 cursor-pointer items-center gap-2.5 rounded-lg border px-3 text-left text-sm ${
@@ -503,99 +507,61 @@ export function IconOptions({ name, icon, setIcon, pkg, setPkg, wide, head }) {
         >
           <SlidersHorizontal size={16} aria-hidden="true" className="text-accent shrink-0" />
           <span className="text-ink font-semibold whitespace-nowrap">Advanced options</span>
-          <span className="text-muted min-w-0 flex-1 truncate text-[13px]">
-            {icon.type === "image" ? "Your image is in use" : "Own image, package name"}
-          </span>
-          <ChevronDown size={16} aria-hidden="true" className={`text-ink-2 shrink-0 transition-transform ${open ? "rotate-180" : ""}`} />
+          <span className="text-muted min-w-0 flex-1 truncate text-[13px]">{open ? "Back to colour and icon" : "Personalize your logo or try AI"}</span>
+          {open ? (
+            <X size={16} aria-hidden="true" className="text-ink-2 shrink-0" />
+          ) : (
+            <ChevronDown size={16} aria-hidden="true" className="text-ink-2 shrink-0" />
+          )}
         </button>
       </div>
 
-      <div id="icon-advanced" hidden={!open} className={`bg-surface-2 grid gap-4 rounded-xl p-4 ${wide ? "md:grid-cols-2" : ""}`}>
-        <div className="min-w-0">
-          <label htmlFor="icon-file" className="text-ink-2 text-sm">
-            Use your own image
-          </label>
-          <div className="mt-1.5 flex flex-wrap items-center gap-3">
-            <input id="icon-file" type="file" accept="image/png,image/jpeg" onChange={pickFile} className="text-ink-2 max-w-full text-sm" />
-            {icon.type === "image" && (
-              <button
-                type="button"
-                onClick={() => {
-                  // the colour comes back when the picture is taken off
-                  const fill = icon.fill === "none" ? (icon.color2 ? "gradient" : "solid") : icon.fill;
-                  setIcon({ ...icon, type: icon.name ? "preset" : "letter", url: "", fill });
-                  setFileNote(null);
-                }}
-                className="text-accent cursor-pointer text-sm font-semibold hover:underline"
-              >
-                Remove image
-              </button>
-            )}
-          </div>
-          <p className="text-muted mt-1.5 text-[13px]">
-            Square PNG or JPG. 1024 x 1024 is best, 512 x 512 is the minimum. The Android themed icon is made from the shape in the image, so a
-            simple logo on a plain background works best.
-          </p>
-          {fileNote && <p className={`mt-1.5 text-[13px] ${fileNote.tone}`}>{fileNote.text}</p>}
-        </div>
-        <div className="min-w-0">
-          <label htmlFor="icon-pkg" className="text-ink-2 text-sm">
-            Package name
-          </label>
-          <input
-            id="icon-pkg"
-            type="text"
-            value={pkg}
-            onChange={(event) => setPkg(event.target.value.trim())}
-            spellCheck={false}
-            className="field mt-1.5 font-mono text-sm"
-          />
-          <p className={`mt-1.5 text-[13px] ${pkgOk ? "text-muted" : "text-danger"}`}>
-            {pkgOk ? "This cannot be changed after the app is on the stores." : "Use small letters, numbers and dots, like com.company.appname"}
-          </p>
-        </div>
+      <div id="icon-advanced" hidden={!open}>
+        <PhotoWorkspace
+          wide={wide}
+          onImage={gotImage}
+          onRemove={dropImage}
+          background={
+            open && icon.type === "image" ? (
+              <ColorPicker title="Background" icon={icon} onChange={(patch) => setIcon({ ...icon, ...patch })} allowNone />
+            ) : null
+          }
+        />
       </div>
 
-      <div className={wide ? "grid gap-6 md:grid-cols-2 md:gap-7" : "flex flex-col gap-6"}>
+      <div hidden={open} className={wide ? "grid gap-6 md:grid-cols-2 md:gap-7" : "flex flex-col gap-6"}>
         <div className="flex min-w-0 flex-col gap-6 md:gap-7">
-          {icon.type !== "image" && (
-            <div>
-              <p className="eyebrow mb-3">Style</p>
-              <div className="grid grid-cols-3 gap-2.5">
-                {iconStyles.map(([value, label]) => {
-                  const active = lookOf(icon).style === value;
-                  return (
-                    <button
-                      key={value}
-                      type="button"
-                      onClick={() => setIcon({ ...icon, style: value })}
-                      aria-pressed={active}
-                      className={`text-ink-2 flex cursor-pointer items-center justify-center gap-1.5 rounded-xl border px-1.5 py-2 text-[12px] font-medium ${
-                        wide ? "md:flex-col md:gap-2 md:py-3 md:text-[13px]" : ""
-                      } ${active ? "border-accent bg-surface-2 text-ink" : "border-line hover:bg-surface-2"}`}
-                    >
-                      <span className={wide ? "flex md:hidden" : "flex"}>
-                        <ProjectIcon icon={{ ...icon, style: value }} name={name} size={26} />
+          <div>
+            <p className="eyebrow mb-3">Style</p>
+            <div className="grid grid-cols-3 gap-2.5">
+              {iconStyles.map(([value, label]) => {
+                const active = lookOf(icon).style === value;
+                return (
+                  <button
+                    key={value}
+                    type="button"
+                    onClick={() => setIcon({ ...icon, style: value })}
+                    aria-pressed={active}
+                    className={`text-ink-2 flex cursor-pointer items-center justify-center gap-1.5 rounded-xl border px-1.5 py-2 text-[12px] font-medium ${
+                      wide ? "md:flex-col md:gap-2 md:py-3 md:text-[13px]" : ""
+                    } ${active ? "border-accent bg-surface-2 text-ink" : "border-line hover:bg-surface-2"}`}
+                  >
+                    <span className={wide ? "flex md:hidden" : "flex"}>
+                      <ProjectIcon icon={{ ...icon, style: value }} name={name} size={26} />
+                    </span>
+                    {wide && (
+                      <span className="hidden md:flex">
+                        <ProjectIcon icon={{ ...icon, style: value }} name={name} size={40} />
                       </span>
-                      {wide && (
-                        <span className="hidden md:flex">
-                          <ProjectIcon icon={{ ...icon, style: value }} name={name} size={40} />
-                        </span>
-                      )}
-                      {label}
-                    </button>
-                  );
-                })}
-              </div>
+                    )}
+                    {label}
+                  </button>
+                );
+              })}
             </div>
-          )}
+          </div>
 
-          <ColorPicker
-            title={icon.type === "image" ? "Background" : "Colour"}
-            icon={icon}
-            onChange={(patch) => setIcon({ ...icon, ...patch })}
-            allowNone={icon.type === "image"}
-          />
+          {!open && <ColorPicker title="Colour" icon={icon} onChange={(patch) => setIcon({ ...icon, ...patch })} />}
         </div>
 
         <div className={wide ? "md:border-line min-w-0 md:border-l md:pl-7" : "min-w-0"}>
@@ -606,7 +572,7 @@ export function IconOptions({ name, icon, setIcon, pkg, setPkg, wide, head }) {
   );
 }
 
-export function IconPreview({ name, icon, pkg }) {
+export function IconPreview({ name, icon }) {
   return (
     <div className="flex flex-col gap-5">
       <div className="bg-surface-2 flex items-center justify-around gap-3 rounded-xl px-3 py-4">
@@ -618,7 +584,7 @@ export function IconPreview({ name, icon, pkg }) {
         ))}
       </div>
 
-      <DownloadPack name={name} icon={icon} pkg={pkg} />
+      <DownloadPack name={name} icon={icon} />
     </div>
   );
 }
