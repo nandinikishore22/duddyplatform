@@ -1,8 +1,9 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { ArrowLeft, ArrowRight, ChevronLeft, ChevronRight, CopyCheck, Download, ImagePlus, Layers, Maximize2, Plus, Shuffle, Trash2, Undo2, Upload, X } from "lucide-react";
-import { backdrops, copy, downloadSlide, downloadSlides, drawSlide, fonts, inks, looks, matesOf, mix, sizeOf, sizes, styles } from "@/lib/shots";
+import { ArrowLeft, ArrowRight, ChevronLeft, ChevronRight, CopyCheck, Download, ImagePlus, Layers, Maximize2, Palette, Plus, Shuffle, Trash2, Undo2, Upload, X } from "lucide-react";
+import { fromHsv, toHex, toHsv, toRgb } from "@/lib/appicon";
+import { backdrops, copy, downloadSlide, downloadSlides, drawSlide, fonts, inkOn, inks, looks, matesOf, mix, sizeOf, sizes, styles, tintOf } from "@/lib/shots";
 
 const most = 10;
 const quick = "text-accent flex cursor-pointer items-center gap-2 text-sm font-semibold whitespace-nowrap hover:underline disabled:cursor-default disabled:opacity-40";
@@ -42,11 +43,11 @@ function Shot({ slide, look, width, className, mates = [] }) {
 function StyleTile({ slide, style, look, mates = [] }) {
   const ref = useRef(null);
   const [, , W, H] = sizeOf(look);
-  const { img, title, sub, demo } = slide;
+  const { img, title, sub, demo, tint } = slide;
   const [next, after] = mates;
   useEffect(() => {
-    drawSlide(ref.current, { img, title, sub, style, demo }, look, [next, after]);
-  }, [img, title, sub, style, demo, look, next, after]);
+    drawSlide(ref.current, { img, title, sub, style, demo, tint }, look, [next, after]);
+  }, [img, title, sub, style, demo, tint, look, next, after]);
   return <canvas ref={ref} width={150} height={Math.round((150 * H) / W)} className="block h-auto w-full rounded-md" />;
 }
 
@@ -130,12 +131,108 @@ function Pick({ label, options, value, onChange, wide }) {
   );
 }
 
-function Colour({ label, value, onChange }) {
+// a colour button, it opens the colour wheel
+function Swatch({ label, value, open, onClick }) {
   return (
-    <label className="text-ink-2 flex items-center gap-2.5 text-sm">
-      <input type="color" value={value} onChange={(event) => onChange(event.target.value)} className="border-line h-10 w-11 cursor-pointer rounded-lg border bg-transparent p-1" />
+    <button type="button" onClick={onClick} aria-expanded={open} className="text-ink-2 hover:text-ink flex cursor-pointer items-center gap-2.5 text-sm">
+      <span className={`border-line h-10 w-11 rounded-lg border ${open ? picked : ""}`} style={{ background: value }} />
       {label}
-    </label>
+    </button>
+  );
+}
+
+// colour wheel with hex and rgb boxes
+function Wheel({ label, value, onChange }) {
+  const [hsv, setHsv] = useState(() => toHsv(...toRgb(value)));
+  const [text, setText] = useState(value.toUpperCase());
+  const [last, setLast] = useState(value);
+  const box = useRef(null);
+  const rgb = toRgb(value);
+
+  // the colour was changed from outside, by a ready swatch or by moving to another mockup
+  if (value !== last) {
+    setLast(value);
+    setHsv(toHsv(...toRgb(value)));
+    setText(value.toUpperCase());
+  }
+
+  function apply(hex, next, keepText) {
+    const [h, s, v] = toHsv(...toRgb(hex));
+    setHsv(next ?? [s > 0 && v > 0 ? h : hsv[0], s, v]);
+    if (!keepText) setText(hex.toUpperCase());
+    setLast(hex);
+    onChange(hex);
+  }
+
+  function moveKnob(event) {
+    const rect = box.current.getBoundingClientRect();
+    const s = hold((event.clientX - rect.left) / rect.width, 0, 1);
+    const v = 1 - hold((event.clientY - rect.top) / rect.height, 0, 1);
+    apply(toHex(...fromHsv(hsv[0], s, v)), [hsv[0], s, v]);
+  }
+
+  function typeHex(entry) {
+    setText(entry);
+    let v = entry.trim().replace(/^#/, "");
+    if (/^[0-9a-f]{3}$/i.test(v)) v = v.replace(/./g, "$&$&");
+    if (/^[0-9a-f]{6}$/i.test(v)) apply("#" + v.toLowerCase(), null, true);
+  }
+
+  function typeRgb(at, entry) {
+    const next = [...rgb];
+    next[at] = hold(Math.round(Number(entry) || 0), 0, 255);
+    apply(toHex(...next));
+  }
+
+  return (
+    <div className="border-line mt-4 rounded-xl border p-4">
+      <div className="flex flex-wrap items-center gap-2.5">
+        <p className="text-ink mr-auto text-sm font-medium">{label}</p>
+        <input
+          type="text"
+          value={text}
+          onChange={(event) => typeHex(event.target.value)}
+          onBlur={() => setText(value.toUpperCase())}
+          maxLength={7}
+          spellCheck={false}
+          aria-label="Hex colour"
+          className="field h-10 w-[104px] font-mono text-sm"
+        />
+        {["R", "G", "B"].map((letter, at) => (
+          <label key={letter} className="text-muted flex items-center gap-1.5 text-[13px]">
+            {letter}
+            <input type="number" min={0} max={255} value={rgb[at]} onChange={(event) => typeRgb(at, event.target.value)} className="field h-10 w-[64px] px-2 text-sm" />
+          </label>
+        ))}
+      </div>
+      <div
+        ref={box}
+        onPointerDown={(event) => {
+          event.currentTarget.setPointerCapture(event.pointerId);
+          moveKnob(event);
+        }}
+        onPointerMove={(event) => {
+          if (event.buttons) moveKnob(event);
+        }}
+        className="border-line relative mt-4 h-32 cursor-crosshair touch-none rounded-xl border"
+        style={{ background: `linear-gradient(to top, #000, transparent), linear-gradient(to right, #fff, hsl(${hsv[0]}, 100%, 50%))` }}
+      >
+        <span className="pointer-events-none absolute -mt-2 -ml-2 h-4 w-4 rounded-full border-2 border-white shadow" style={{ left: `${hsv[1] * 100}%`, top: `${(1 - hsv[2]) * 100}%` }} />
+      </div>
+      <input
+        type="range"
+        min={0}
+        max={360}
+        value={hsv[0]}
+        onChange={(event) => {
+          const h = Number(event.target.value);
+          apply(toHex(...fromHsv(h, hsv[1], hsv[2])), [h, hsv[1], hsv[2]]);
+        }}
+        aria-label="Hue"
+        className="mt-4 h-3 w-full cursor-pointer appearance-none rounded-full [&::-moz-range-thumb]:h-4 [&::-moz-range-thumb]:w-4 [&::-moz-range-thumb]:rounded-full [&::-moz-range-thumb]:border-2 [&::-moz-range-thumb]:border-black/60 [&::-moz-range-thumb]:bg-white [&::-webkit-slider-thumb]:h-[18px] [&::-webkit-slider-thumb]:w-[18px] [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:border-2 [&::-webkit-slider-thumb]:border-black/60 [&::-webkit-slider-thumb]:bg-white"
+        style={{ background: "linear-gradient(to right, #f00, #ff0, #0f0, #0ff, #00f, #f0f, #f00)" }}
+      />
+    </div>
   );
 }
 
@@ -143,7 +240,7 @@ function Colour({ label, value, onChange }) {
 function blank(id, at, kind, turn) {
   const set = copy[kind][1];
   const [title, sub] = set[(at + turn) % set.length];
-  return { id, img: null, demo: at, style: mix[at % mix.length], title, sub, titleAt: null, subAt: null };
+  return { id, img: null, demo: at, style: mix[at % mix.length], tint: tintOf(at), title, sub, titleAt: null, subAt: null };
 }
 
 // ready when it has a screen, or when it only shows text
@@ -158,6 +255,7 @@ export function ShotMaker() {
   const [note, setNote] = useState(null);
   const [status, setStatus] = useState({ state: "idle" });
   const [full, setFull] = useState(false);
+  const [wheel, setWheel] = useState(null);
   const [tab, setTab] = useState("text");
   const dragged = useRef(null);
   const input = useRef(null);
@@ -201,6 +299,8 @@ export function ShotMaker() {
   const index = slides.indexOf(current);
   const moved = Boolean(current.titleAt || current.subAt);
   const mates = matesOf(slides, current);
+  // background and text colour of the mockup being edited
+  const tone = { ...look, ...current.tint };
   const ready = slides.filter(done);
   const [, sizeName, W, H] = sizeOf(look);
 
@@ -241,6 +341,9 @@ export function ShotMaker() {
   const patch = (id, changes) => setSlides((now) => now.map((slide) => (slide.id === id ? { ...slide, ...changes } : slide)));
   const paint = (changes) => setLook({ ...look, ...changes });
   const restyle = (pick) => setSlides(slides.map((slide, i) => ({ ...slide, style: pick(i) })));
+  const shade = (changes) => patch(current.id, { tint: { ...current.tint, ...changes } });
+  const retint = (pick) => setSlides(slides.map((slide, i) => ({ ...slide, tint: pick(i) })));
+  const turnWheel = (which) => setWheel(wheel === which ? null : which);
 
   function reorder(from, to) {
     if (from === to || to < 0 || to >= slides.length) return;
@@ -584,30 +687,32 @@ export function ShotMaker() {
                   ["gradient", "Gradient"],
                   ["solid", "Solid"],
                 ]}
-                value={look.fill}
-                onChange={(fill) => paint({ fill })}
+                value={tone.fill}
+                onChange={(fill) => shade({ fill })}
               />
             </div>
             <div className="flex flex-wrap gap-3 p-1">
               {backdrops.map(([a, b]) => {
-                const active = look.c1 === a && (look.fill === "solid" || look.c2 === b);
+                const active = tone.c1 === a && (tone.fill === "solid" || tone.c2 === b);
                 return (
                   <button
                     key={a + b}
                     type="button"
-                    onClick={() => paint({ c1: a, c2: b })}
+                    onClick={() => shade({ c1: a, c2: b, ink: inks.slice(0, 2).includes(tone.ink) ? inkOn(a) : tone.ink })}
                     aria-pressed={active}
                     aria-label={`Background ${a} to ${b}`}
                     className={`h-11 w-11 cursor-pointer rounded-full ${active ? picked : ""}`}
-                    style={{ background: look.fill === "solid" ? a : `linear-gradient(135deg, ${a}, ${b})` }}
+                    style={{ background: tone.fill === "solid" ? a : `linear-gradient(135deg, ${a}, ${b})` }}
                   />
                 );
               })}
             </div>
             <div className="mt-4 flex flex-wrap gap-6">
-              <Colour label={look.fill === "solid" ? "Own colour" : "Start"} value={look.c1} onChange={(c1) => paint({ c1 })} />
-              {look.fill !== "solid" && <Colour label="End" value={look.c2} onChange={(c2) => paint({ c2 })} />}
+              <Swatch label={tone.fill === "solid" ? "Own colour" : "Start"} value={tone.c1} open={wheel === "c1"} onClick={() => turnWheel("c1")} />
+              {tone.fill !== "solid" && <Swatch label="End" value={tone.c2} open={wheel === "c2"} onClick={() => turnWheel("c2")} />}
             </div>
+            {wheel === "c1" && <Wheel label={tone.fill === "solid" ? "Own colour" : "Start colour"} value={tone.c1} onChange={(c1) => shade({ c1 })} />}
+            {wheel === "c2" && tone.fill !== "solid" && <Wheel label="End colour" value={tone.c2} onChange={(c2) => shade({ c2 })} />}
             <div className="border-line mt-6 grid gap-6 border-t pt-6 @2xl:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
               <div>
                 <p className={name}>Text colour</p>
@@ -616,15 +721,16 @@ export function ShotMaker() {
                     <button
                       key={ink}
                       type="button"
-                      onClick={() => paint({ ink })}
-                      aria-pressed={look.ink === ink}
+                      onClick={() => shade({ ink })}
+                      aria-pressed={tone.ink === ink}
                       aria-label={`Text colour ${ink}`}
-                      className={`border-line h-10 w-10 cursor-pointer rounded-full border ${look.ink === ink ? picked : ""}`}
+                      className={`border-line h-10 w-10 cursor-pointer rounded-full border ${tone.ink === ink ? picked : ""}`}
                       style={{ background: ink }}
                     />
                   ))}
-                  <Colour label="Own" value={look.ink} onChange={(ink) => paint({ ink })} />
+                  <Swatch label="Own" value={tone.ink} open={wheel === "ink"} onClick={() => turnWheel("ink")} />
                 </div>
+                {wheel === "ink" && <Wheel label="Text colour" value={tone.ink} onChange={(ink) => shade({ ink })} />}
               </div>
               <div>
                 <p className={name}>Phone frame</p>
@@ -637,6 +743,19 @@ export function ShotMaker() {
                   value={look.frame}
                   onChange={(frame) => paint({ frame })}
                 />
+              </div>
+            </div>
+            <div className="mt-6 flex flex-wrap items-center justify-between gap-3">
+              <p className="text-muted text-[13px]">Background and text colour change for mockup {index + 1} only.</p>
+              <div className="flex items-center gap-6">
+                <button type="button" onClick={() => retint(() => current.tint)} className={quick}>
+                  <CopyCheck size={16} aria-hidden="true" />
+                  Use for all
+                </button>
+                <button type="button" onClick={() => retint((i) => tintOf(i))} className={quick}>
+                  <Palette size={16} aria-hidden="true" />
+                  Mix colours
+                </button>
               </div>
             </div>
           </div>
